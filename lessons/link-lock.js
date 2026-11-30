@@ -4,8 +4,10 @@
    pages stays visible but does nothing, so someone you share one
    module with can't click through to the dashboard, other modules,
    the quiz, the dev bar, email or Instagram.
-   Still working: jumps within the same page (#...) and opening the
-   module's own diagrams (Assets/Images/...).
+   Still working: jumps within the same page (#...), opening the
+   module's own diagrams (Assets/Images/...), links back to the
+   dashboard, and the dashboard's open module cards. This file is also
+   loaded by dashboard.html, so its other links are off too.
 
    TO RESTORE LINKS: change `true` to `false` on the line below.
    (Or delete this file and the <script src="link-lock.js"> line in
@@ -20,7 +22,9 @@ var LINKS_LOCKED = true;
   function allowed(el) {
     if (el.tagName !== 'A') return false;
     var href = el.getAttribute('href') || '';
-    return href.charAt(0) === '#' || href.indexOf('Assets/Images/') !== -1;
+    return (href.charAt(0) === '#' && href.length > 1) || href.indexOf('Assets/Images/') !== -1 ||
+      /(^|\/)dashboard\.html$/.test(href) ||      // back to the dashboard
+      /^lessons\/module-0\d\.html$/.test(href);  // dashboard cards the dashboard itself opens (EDITOR_OPEN_MODULES)
   }
   function target(e) {
     var el = e.target && e.target.closest ? e.target.closest('a, button') : null;
