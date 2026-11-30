@@ -7,6 +7,16 @@
    course, not a lock: delete this file and every reference to CI_DEV
    (grep "CI_DEV") before the course goes live.
    ============================================================ */
+/* ============================================================
+   OPEN ACCESS FOR EDITORS — temporary, while the course is edited
+   While OPEN_ACCESS is true, nobody needs to log in or pay: the
+   dashboard, module pages, lessons and quizzes open for anyone.
+   (The dashboard still only opens the modules in EDITOR_OPEN_MODULES,
+   and lesson-page links stay off via lessons/link-lock.js.)
+   TO SWITCH LOGIN AND PAYMENT BACK ON: change `true` to `false` below.
+   ============================================================ */
+var OPEN_ACCESS = true;
+
 (function () {
   var KEY = 'ciDevMode', TOKEN = 'climb-dev-2611';
   try {
@@ -16,7 +26,9 @@
     window.CI_DEV = localStorage.getItem(KEY) === '1';
   } catch (e) { window.CI_DEV = false; }
   if (q === 'off') { alertOff(); }
-  if (!window.CI_DEV) return;
+  var devMode = window.CI_DEV;
+  if (OPEN_ACCESS) window.CI_DEV = true; // skips login/payment checks on every page
+  if (!devMode) return; // the dev bar only shows in real dev mode
 
   var TOTAL = 7;
   var up = location.pathname.indexOf('/lessons/') !== -1 ? '../' : '';
