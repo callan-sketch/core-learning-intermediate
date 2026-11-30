@@ -257,6 +257,16 @@ const FIREBASE_CONFIG = {
 const COURSE_ID = "climbingintermediate";
 
 /* ============================================================
+   EDITOR PREVIEW — temporary while modules are shared with editors
+   one at a time. Only the modules listed here can be opened from the
+   dashboard; their card goes straight to the lesson content page
+   (lessons/module-0N.html). Every other card stays visible but
+   can't be clicked.
+   TO RESTORE NORMAL LINKS: set EDITOR_OPEN_MODULES = null;
+   ============================================================ */
+const EDITOR_OPEN_MODULES = [1];
+
+/* ============================================================
    MODULE DEFINITIONS — edit titles/descriptions here only.
    Unlock/complete state comes from Firestore at render time.
    ============================================================ */
@@ -364,7 +374,8 @@ function renderModules(courseData){
   list.innerHTML = MODULES.map(m => {
     const isComplete = isDone(m.n);
     const isUnlocked = unlockedModules.includes(m.n);
-    const state = isComplete ? 'complete' : (isUnlocked ? 'unlocked' : 'locked');
+    const editorLocked = EDITOR_OPEN_MODULES && !EDITOR_OPEN_MODULES.includes(m.n);
+    const state = editorLocked ? 'locked' : (isComplete ? 'complete' : (isUnlocked ? 'unlocked' : 'locked'));
 
     const statusHtml = {
       complete: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.2 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Completed`,
@@ -373,7 +384,8 @@ function renderModules(courseData){
     }[state];
 
     const rowTag = state === 'locked' ? 'div' : 'a';
-    const hrefAttr = state === 'locked' ? '' : `href="module-0${m.n}.html"`;
+    const pageUrl = EDITOR_OPEN_MODULES ? `lessons/module-0${m.n}.html` : `module-0${m.n}.html`;
+    const hrefAttr = state === 'locked' ? '' : `href="${pageUrl}"`;
     const thumbNum = String(m.n).padStart(2, '0');
     const thumbStyle = m.thumb ? `background-image:url('${m.thumb}')` : `background:${m.gradient}`;
 
