@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drill Finder — Climbing Coaches Intermediate Course | Core Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1b2a3a; --teal:#3a8a8c; --teal-dk:#2e6e70;
+    --terracotta:#d9764a; --terracotta-dk:#bd5f37;
+    --cream:#f7f5f1; --cream-dk:#e9e4da; --white:#fff;
+    --ink:#2a2c2b; --ink-soft:#5a5f5c;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--cream); color:var(--ink); font-family:'Inter',sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+  h1,h2,h3{ font-family:'Fraunces',serif; color:var(--navy); font-weight:600; line-height:1.2; letter-spacing:-0.01em; }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; border-radius:6px; }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 20px; width:100%; }
+
+  header{ position:sticky; top:0; z-index:50; background:var(--navy); }
+  header .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo-word{ font-family:'Fraunces',serif; font-weight:700; font-size:1.2rem; text-decoration:none; }
+  .logo-word .core{ color:#fff; } .logo-word .learning{ color:var(--terracotta); }
+  .tool-name{ color:var(--cream); opacity:.8; font-size:.85rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+
+  main{ flex:1; padding:28px 0 56px; }
+  .back{ display:inline-flex; align-items:center; gap:8px; background:none; border:1px solid var(--cream-dk); background:var(--white); color:var(--navy); font-weight:600; font-size:.9rem; padding:9px 16px; border-radius:999px; margin-bottom:22px; }
+  .back:hover{ border-color:var(--teal); color:var(--teal-dk); }
+  .eyebrow{ font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--terracotta-dk); margin-bottom:6px; }
+  h1{ font-size:1.9rem; margin-bottom:8px; }
+  .lead-text{ color:var(--ink-soft); margin-bottom:26px; }
+
+  /* Step 1 */
+  .group{ background:var(--white); border:1px solid var(--cream-dk); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .group h2{ font-size:1.15rem; margin-bottom:4px; }
+  .group .hint{ font-size:.85rem; color:var(--ink-soft); margin-bottom:14px; }
+  .choices{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+  .choice{ border:1.5px solid var(--cream-dk); background:var(--cream); color:var(--navy); border-radius:10px; padding:14px 12px; font-size:.98rem; font-weight:600; text-align:center; transition:all .15s ease; }
+  .choice:hover{ border-color:var(--teal); }
+  .choice[aria-pressed="true"]{ background:var(--teal); border-color:var(--teal); color:#fff; }
+  .actions{ margin-top:22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .primary{ background:var(--terracotta); color:#fff; border:none; border-radius:10px; padding:14px 26px; font-size:1rem; font-weight:700; }
+  .primary:hover{ background:var(--terracotta-dk); }
+  .primary:disabled{ background:var(--cream-dk); color:var(--ink-soft); cursor:not-allowed; }
+  .need{ font-size:.85rem; color:var(--ink-soft); }
+
+  /* Step 2 */
+  .summary{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .pill{ font-size:.8rem; font-weight:600; padding:4px 12px; border-radius:999px; background:var(--cream-dk); color:var(--navy); }
+  .pill.mode{ background:var(--navy); color:#fff; }
+  section.results{ margin-bottom:30px; }
+  section.results h2{ font-size:1.3rem; margin-bottom:4px; }
+  section.results .count{ font-size:.85rem; color:var(--ink-soft); margin-bottom:12px; }
+  .cards{ display:grid; gap:10px; }
+  .card{ display:block; width:100%; text-decoration:none; color:inherit; text-align:left; background:var(--white); border:1px solid var(--cream-dk); border-radius:12px; padding:16px 18px; transition:border-color .15s ease, box-shadow .15s ease; }
+  .card:hover{ border-color:var(--teal); box-shadow:0 2px 10px rgba(27,42,58,.06); }
+  .card-top{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .card h3{ font-size:1.08rem; }
+  .card .sub{ font-size:.88rem; color:var(--ink-soft); margin-top:2px; }
+  .card .meta{ font-size:.78rem; color:var(--ink-soft); margin-top:8px; }
+  .level{ flex:none; font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:#e3f0f0; color:var(--teal-dk); white-space:nowrap; }
+  .level.adv{ background:#f7e3d8; color:var(--terracotta-dk); }
+  .arrow{ color:var(--teal); font-weight:700; }
+  .empty{ background:var(--white); border:1px dashed var(--cream-dk); border-radius:12px; padding:16px 18px; color:var(--ink-soft); font-size:.92rem; }
+
+  /* Step 3 */
+  .detail{ background:var(--white); border:1px solid var(--cream-dk); border-radius:14px; padding:24px; }
+  .detail h1{ font-size:1.7rem; }
+  .detail .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .block{ padding:16px 0; border-top:1px solid var(--cream-dk); }
+  .block h2{ font-family:'Inter',sans-serif; font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--terracotta-dk); margin-bottom:6px; }
+  .block p{ font-size:1rem; }
+  .dose{ background:var(--cream); border-left:4px solid var(--teal); border-radius:8px; padding:12px 14px; font-weight:500; }
+  .dose.missing{ border-left-color:var(--cream-dk); color:var(--ink-soft); font-weight:400; font-style:italic; }
+  .cue{ font-family:'Fraunces',serif; font-size:1.15rem; color:var(--navy); }
+  .credit{ font-size:.85rem; color:var(--ink-soft); }
+  .credit a{ color:var(--teal-dk); }
+
+  footer{ text-align:center; padding:24px 20px; color:var(--ink-soft); font-size:.8rem; border-top:1px solid var(--cream-dk); }
+  footer .core{ color:var(--navy); font-weight:700; } footer .learning{ color:var(--terracotta); font-weight:700; }
+
+  @media (max-width:520px){
+    h1{ font-size:1.55rem; } .detail{ padding:18px; } .group{ padding:16px; }
+    .choices{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo-word" href="dashboard.html"><span class="core">Core</span> <span class="learning">Learning</span></a>
+    <span class="tool-name">Drill Finder</span>
+  </div>
+</header>
+
+<main><div class="wrap" id="app" aria-live="polite"></div></main>
+
+<footer>&copy; <span id="year"></span> <span class="core">Core</span> <span class="learning">Learning</span> · Climbing Coaches Intermediate Course</footer>
+
+<script src="drill-finder-data.js?v=20261201a"></script>
+<script>
+(function(){
+  var MODES = [{k:'lead', t:'Lead'}, {k:'boulder', t:'Bouldering'}];
+  var WORKOUTS = [{k:'endurance', t:'Endurance'}, {k:'strength', t:'Strength'}, {k:'power', t:'Power'}, {k:'pe', t:'Power endurance'}];
+  var SKILLS = [{k:'tension', t:'Tension'}, {k:'footwork', t:'Footwork'}, {k:'movement', t:'Movement'}];
+  var app = document.getElementById('app');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function label(list, k){ for (var i=0;i<list.length;i++) if (list[i].k===k) return list[i].t; return ''; }
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function byId(id){ for (var i=0;i<DRILLS.length;i++) if (DRILLS[i].id===id) return DRILLS[i]; return null; }
+  function fitsMode(d, m){ return d.mode==='both' || d.mode===m; }
+
+  // State lives in the URL hash so phone back buttons work too.
+  // #/            choose goal
+  // #/options?m=lead&w=endurance&s=footwork
+  // #/drill/D007?m=...&w=...&s=...
+  function parse(){
+    var h = location.hash.replace(/^#\/?/, '');
+    var parts = h.split('?'), path = parts[0], q = new URLSearchParams(parts[1]||'');
+    return { path:path, m:q.get('m')||'', w:q.get('w')||'', s:q.get('s')||'' };
+  }
+  function query(st){
+    var p = [];
+    if (st.m) p.push('m='+st.m); if (st.w) p.push('w='+st.w); if (st.s) p.push('s='+st.s);
+    return p.length ? '?'+p.join('&') : '';
+  }
+  function go(hash){ location.hash = hash; }
+
+  function render(){
+    var st = parse();
+    window.scrollTo(0,0);
+    if (st.path.indexOf('drill/')===0) return renderDrill(st, st.path.slice(6));
+    if (st.path==='options' && st.m && (st.w || st.s)) return renderOptions(st);
+    renderChoose(st);
+  }
+
+  /* Step 1: goal for the day */
+  function renderChoose(st){
+    var sel = { m:st.m, w:st.w, s:st.s };
+    function group(title, hint, key, list){
+      return '<div class="group"><h2>'+title+'</h2><p class="hint">'+hint+'</p><div class="choices" role="group" aria-label="'+title+'">' +
+        list.map(function(o){ return '<button type="button" class="choice" data-key="'+key+'" data-val="'+o.k+'" aria-pressed="'+(sel[key]===o.k)+'">'+o.t+'</button>'; }).join('') +
+        '</div></div>';
+    }
+    app.innerHTML =
+      '<p class="eyebrow">Step 1 of 3</p><h1>What’s the goal for today?</h1>' +
+      '<p class="lead-text">Pick the type of climbing, then a workout, a skill, or both.</p>' +
+      group('Climbing', 'Lead or bouldering session?', 'm', MODES) +
+      group('Climbing workout', 'Optional. Tap again to clear.', 'w', WORKOUTS) +
+      group('Drills or skills', 'Optional. Tap again to clear.', 's', SKILLS) +
+      '<div class="actions"><button type="button" class="primary" id="show">Show options</button><span class="need" id="need"></span></div>';
+
+    function update(){
+      var btn = document.getElementById('show'), need = document.getElementById('need');
+      var ok = sel.m && (sel.w || sel.s);
+      btn.disabled = !ok;
+      need.textContent = !sel.m ? 'Choose lead or bouldering.' : (!ok ? 'Choose a workout or a skill.' : '');
+    }
+    app.querySelectorAll('.choice').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.dataset.key, v = b.dataset.val;
+        sel[k] = (sel[k]===v && k!=='m') ? '' : v;
+        app.querySelectorAll('.choice[data-key="'+k+'"]').forEach(function(x){ x.setAttribute('aria-pressed', String(sel[k]===x.dataset.val)); });
+        update();
+      });
+    });
+    document.getElementById('show').addEventListener('click', function(){ go('#/options'+query(sel)); });
+    update();
+  }
+
+  function card(d, st){
+    var adv = d.level==='Advanced';
+    return '<a class="card" href="#/drill/'+d.id+query(st)+'"><div class="card-top"><div><h3>'+esc(d.name)+'</h3><p class="sub">'+esc(d.sub)+'</p></div>' +
+      '<span class="level'+(adv?' adv':'')+'">'+esc(d.level)+'</span></div>' +
+      '<p class="meta">'+esc(d.focus)+(d.equip ? ' · '+esc(d.equip) : '')+' <span class="arrow">→</span></p></a>';
+  }
+  function section(title, list, st, emptyMsg){
+    return '<section class="results"><h2>'+title+'</h2><p class="count">'+list.length+' option'+(list.length===1?'':'s')+'</p>' +
+      (list.length ? '<div class="cards">'+list.map(function(d){ return card(d, st); }).join('')+'</div>' : '<div class="empty">'+emptyMsg+'</div>') + '</section>';
+  }
+
+  /* Step 2: options */
+  function renderOptions(st){
+    var mode = label(MODES, st.m), html = '';
+    html += '<button type="button" class="back" id="back">← Back to goal</button>';
+    html += '<p class="eyebrow">Step 2 of 3</p><h1>'+mode+' session options</h1>';
+    html += '<div class="summary"><span class="pill mode">'+mode+'</span>' +
+      (st.w ? '<span class="pill">'+label(WORKOUTS, st.w)+'</span>' : '') +
+      (st.s ? '<span class="pill">'+label(SKILLS, st.s)+'</span>' : '') + '</div>';
+    if (st.w){
+      var w = DRILLS.filter(function(d){ return fitsMode(d, st.m) && d.workouts.indexOf(st.w)!==-1; });
+      html += section('Workout: '+label(WORKOUTS, st.w), w, st, 'No '+label(WORKOUTS, st.w).toLowerCase()+' workouts for '+mode.toLowerCase()+' in the library yet.');
+    }
+    if (st.s){
+      var s = DRILLS.filter(function(d){ return fitsMode(d, st.m) && d.skills.indexOf(st.s)!==-1; });
+      html += section('Drills: '+label(SKILLS, st.s), s, st, 'No '+label(SKILLS, st.s).toLowerCase()+' drills for '+mode.toLowerCase()+' in the library yet.');
+    }
+    app.innerHTML = html;
+    document.getElementById('back').addEventListener('click', function(){ go('#/'+query(st)); });
+  }
+
+  /* Step 3: the workout or drill */
+  function renderDrill(st, id){
+    var d = byId(id);
+    if (!d){ return renderChoose(st); }
+    var html = '<button type="button" class="back" id="back">← Back to options</button>';
+    html += '<article class="detail"><p class="eyebrow">'+esc(d.focus)+'</p><h1>'+esc(d.name)+'</h1>';
+    html += '<div class="badges"><span class="pill mode">'+(d.mode==='both' ? 'Lead or bouldering' : label(MODES, d.mode))+'</span><span class="pill">'+esc(d.level)+'</span>'+(d.sub ? '<span class="pill">'+esc(d.sub)+'</span>' : '')+'</div>';
+    html += '<div class="block"><h2>Sets, reps and time</h2>' + (d.dose ? '<p class="dose">'+esc(d.dose)+'</p>' : '<p class="dose missing">Dose not set yet. Use your own judgement for this athlete.</p>') + '</div>';
+    html += '<div class="block"><h2>How to do it</h2><p>'+esc(d.how)+'</p></div>';
+    if (d.cue) html += '<div class="block"><h2>Coaching cue</h2><p class="cue">“'+esc(d.cue)+'”</p></div>';
+    if (d.prog) html += '<div class="block"><h2>Progress or regress</h2><p>'+esc(d.prog)+'</p></div>';
+    if (d.equip) html += '<div class="block"><h2>Equipment</h2><p>'+esc(d.equip)+'</p></div>';
+    html += '<div class="block"><h2>Source</h2><p class="credit">Adapted from '+esc(d.source)+'. ' +
+      d.links.map(function(u, i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">Post'+(d.links.length>1 ? ' '+(i+1) : '')+'</a>'; }).join(' · ') + '</p></div>';
+    // Room for later: email / copy / WhatsApp share buttons go here.
+    html += '</article>';
+    app.innerHTML = html;
+    document.getElementById('back').addEventListener('click', function(){ go(st.m ? '#/options'+query(st) : '#/'); });
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
