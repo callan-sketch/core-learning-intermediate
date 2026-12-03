@@ -80,6 +80,11 @@
   .quiz-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px; background: var(--terracotta); color: var(--white); font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(217,118,74,0.3); }
   .quiz-note { font-size: 12.5px; color: var(--ink-mute); margin-top: 14px; }
   @media (max-width: 560px) { .content-card { padding: 26px 20px; } .summary-block { padding: 24px 20px; } }
+  .media-ph { clear: both; border: 2px dashed var(--line); border-radius: 10px; background: var(--cream); padding: 12px 16px; margin: 6px 0 20px; }
+  .media-ph p { margin: 0; font-size: 13px; color: var(--ink-mute); }
+  .media-ph .media-ph-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .media-ph-video .media-ph-label { color: var(--terracotta); }
+  .sub-label { clear: both; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
@@ -106,52 +111,65 @@
 
     <h2 class="section-title">Learning Objectives</h2>
     <ul class="objectives-list">
-      <li>Set up effective filming conditions for movement analysis</li>
+      <li>Set up effective filming conditions for movement analysis, with the athlete's consent</li>
       <li>Apply a joint-by-joint movement analysis framework to climbing video</li>
-      <li>Identify the most common movement compensation patterns in intermediate climbers</li>
+      <li>Identify the most common movement compensation patterns and technique faults in intermediate climbers</li>
       <li>Distinguish between primary movement faults and secondary compensations</li>
+      <li>Link what you see on video to targeted strength and mobility work off the wall</li>
       <li>Deliver video-based feedback that athletes can understand and act on</li>
       <li>Design a movement analysis session workflow from filming to feedback</li>
     </ul>
 
-    <div class="section-block">
+    <div class="section-block" id="s1">
       <h2 class="section-title">Section 1: Filming Setup</h2>
       <p>The quality of your analysis is limited by the quality of your footage. Time spent on filming setup is not wasted — poor footage produces ambiguous observations that lead to imprecise feedback.</p>
 
-      <h3 class="subsection-title">1.1 Camera Position</h3>
+      <h3 class="subsection-title" id="s1-1">1.1 Camera Position</h3>
+      <p>Each camera angle has its own pros and cons. Choose one or all of them, depending on what you're trying to assess or show the athlete.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-1</p><p>Top-down diagram of a wall and climber showing where to stand for front-on, side-on, 45° diagonal and overhead filming.</p></div>
       <div class="lesson-table-wrap">
         <table class="lesson-table">
           <tr><th>Camera Angle</th><th>What It Reveals</th><th>Limitations</th></tr>
-          <tr><td>Front-on (perpendicular to wall)</td><td>Hip-shoulder alignment, body position relative to wall, arm angle during reaches, foot placement width</td><td>Masks depth (how close hips are to wall)</td></tr>
-          <tr><td>Side-on (parallel to wall, 90° to climber)</td><td>Hip-to-wall distance, back angle, knee angle over foot, weight distribution front-to-back</td><td>Masks left-right asymmetry</td></tr>
+          <tr><td>Front-on (perpendicular to wall)</td><td>Hip-shoulder and hip-feet alignment, body position relative to wall, arm angle during reaches, foot placement width</td><td>Masks depth (how close hips are to wall)</td></tr>
+          <tr><td>Side-on (parallel to wall, 90° to climber)</td><td>Hip-to-wall distance, shoulder-to-wall angle, pelvic tilt, back angle, knee angle over foot, weight distribution front-to-back</td><td>Masks left-right asymmetry</td></tr>
           <tr><td>45° diagonal</td><td>Compromise — reveals both dimensions with less precision on each</td><td>Most useful for general movement quality when only one camera is available</td></tr>
           <tr><td>Overhead (from above)</td><td>Foot placement patterns, hip rotation, body rotation during moves</td><td>Difficult to set up; best for analysing specific sequences on a bouldering wall</td></tr>
         </table>
       </div>
       <p>For most movement analysis work, film two passes: one front-on and one side-on. The two angles together give you a complete picture.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-2</p><p>The same move filmed front-on and side-on, as two stills side by side, so the reader can see what each angle shows and hides.</p></div>
 
-      <h3 class="subsection-title">1.2 Practical Setup Checklist</h3>
+      <h3 class="subsection-title" id="s1-2">1.2 Practical Setup Checklist</h3>
       <ul>
-        <li>Use a tripod or stable surface — handheld footage makes analysis very difficult</li>
+        <li>Use a tripod or stable surface — handheld footage makes analysis very difficult, and each time you film a sequence your setup may vary and the results will differ slightly</li>
         <li>Film at 60fps minimum if your phone supports it; 120fps for slow-motion analysis of contact events (foothold placement, hand contact)</li>
         <li>Ensure the climber fills at least 60% of the frame — too distant and joint angles are hard to assess</li>
         <li>Check background contrast — a climber in a dark top against a dark wall is very difficult to analyse</li>
         <li>Film multiple attempts of the same sequence — look for consistency vs. variability in the fault you are observing</li>
         <li>Film fresh and fatigued — movement faults often emerge or worsen under fatigue, which is diagnostically important</li>
+        <li>Film the catch, not just the launch — on big overhead dynamic moves, much of the strain on the shoulder is thought to come as the athlete catches the hold and slows the body down at full reach, rather than during the pull. Frame the shot so the catch is in view. If the athlete looks out of control there, add external rotation strength, strength with the arm at shoulder height and above, overhead power and deceleration work to their programme.</li>
       </ul>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-3</p><p>Phone on a tripod at the base of a wall, with two framing examples: climber filling most of the frame (good) and climber small in the frame (too far).</p></div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-4</p><p>A big overhead dynamic move in slow motion, framed so the catch at full reach is clearly visible.</p></div>
 
       <div class="callout callout-teal">
-        <p class="callout-label">Free Tools</p>
-        <p>Coach's Eye, Hudl Technique, and Dartfish Express are low-cost or free apps that allow frame-by-frame playback, drawing tools, and side-by-side comparison. For most climbing coaching contexts, the basic free tiers of these tools are sufficient. The phone in your pocket is a capable movement analysis tool — the limiting factor is usually coaching knowledge, not technology.</p>
+        <p class="callout-label">Free and Low-Cost Tools</p>
+        <p>Apps such as OnForm and myDartfish Express (phone and tablet) and Kinovea (free, for Windows computers) allow frame-by-frame playback, drawing tools, and side-by-side comparison. Your phone's own slow-motion and photo editing tools will also go a long way. The phone in your pocket is a capable movement analysis tool — the limiting factor is usually coaching knowledge, not technology.</p>
+      </div>
+
+      <div class="callout callout-terracotta">
+        <p class="callout-label">Filming on Your Own Phone</p>
+        <p>Always get the athlete's permission before you film them, and tell them what the footage is for, who will see it and when you'll delete it. For athletes under 18, get a parent's or guardian's consent before you film, ideally in writing. This is vital for safeguarding. Footage of a minor on a coach's personal phone is a risk for the athlete and for you, so follow your gym or club's safeguarding policy, keep the footage private, never post it without explicit consent, and delete it once you no longer need it. Where you can, film on the athlete's (or parent's) device or a club device instead of your own. In South Africa, video of an identifiable person counts as personal information under POPIA, and a child's personal information needs the consent of a parent or guardian.</p>
       </div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" id="s2">
       <h2 class="section-title">Section 2: The Joint-by-Joint Movement Analysis Framework</h2>
       <p>Systematic analysis requires a structure. Without one, coaches tend to notice the most obvious thing — which is often a secondary compensation rather than the primary fault. The joint-by-joint framework works from the ground up, ensuring you assess each segment before drawing conclusions.</p>
 
-      <h3 class="subsection-title">2.1 Analysis Sequence</h3>
+      <h3 class="subsection-title" id="s2-1">2.1 Analysis Sequence</h3>
       <p>Analyse in this order: feet → ankles → knees → hips → spine → shoulders → elbows → wrists/hands. Ground up. This matters because faults at distal segments (feet, hands) are often caused by proximal segment dysfunction (hips, spine).</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-5</p><p>Still of a climber on the wall with each segment labelled in analysis order, from feet up to hands.</p></div>
 
       <div class="lesson-table-wrap">
         <table class="lesson-table">
@@ -167,9 +185,21 @@
         </table>
       </div>
 
-      <h3 class="subsection-title">2.2 Identifying the Primary Fault</h3>
+      <p class="sub-label">The fingertip joint on small edges</p>
+      <p>On small holds, watch the fingertip joint (the DIP). Most climbers naturally let it extend, flattening the fingertip, as the hold gets smaller and the effort harder. One view is that this keeps the hand and body closer to the wall and lines the finger up to produce force. Some coaches now teach keeping the fingertip curled as a "safer" crimp. That may help an athlete with an irritated DIP joint, but it is likely to cost force. This is still a hypothesis rather than settled science, so don't automatically flag an extended fingertip on a maximum effort as a fault.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-6</p><p>Close-up of the same hand on a small edge with the fingertip joint extended and then curled, side by side.</p></div>
+
+      <h3 class="subsection-title" id="s2-2">2.2 Identifying the Primary Fault</h3>
       <p>When you see multiple things happening, your job is to identify the one that is causing the others. This is the primary fault. Secondary compensations are the things the body does to manage or work around the primary fault.</p>
       <p>Example: A climber appears to push their hips away from the wall (secondary), which causes them to overload their fingers (secondary), which causes them to fall off — but the actual driver is insufficient hip mobility preventing the hip-turn that would allow them to get close to the wall (primary). Cueing 'get your hips closer' addresses the secondary. Addressing the primary fault means working on hip mobility and hip-turn movement pattern.</p>
+
+      <p class="sub-label">Check position before strength</p>
+      <p>When an athlete can't do a move, check their position before assuming it's a strength problem. A small change in hip position or hand sequence can move the load onto different muscles and make the move possible. Video lets you test this: film the failed attempts, try one positional change, and film again.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-7</p><p>Failed attempts on a move, then the successful attempt after one change of hip position or hand sequence, shown back to back.</p></div>
+
+      <p class="sub-label">Chosen position or default position?</p>
+      <p>On video, many climbers default to a square, open-hip position on lock-offs and miss the twist-lock, where turning the hip into the wall shortens the reach and takes load off the pulling arm. The open hip is still the right choice when the foothold faces away from the climber or a twist-lock isn't possible. When you review footage, check whether the athlete chose the position or simply defaulted to it.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-8</p><p>The same lock-off done square with an open hip and as a twist-lock with the hip turned into the wall, filmed front-on.</p></div>
 
       <div class="callout callout-terracotta">
         <p class="callout-label">Diagnostic Question</p>
@@ -177,32 +207,89 @@
       </div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" id="s3">
       <h2 class="section-title">Section 3: Common Movement Compensation Patterns</h2>
+      <p>The patterns in 3.1 to 3.5 describe the overall way an athlete moves. Section 3.6 then covers specific techniques where the same faults show up again and again on video, and 3.7 links what you see to training off the wall.</p>
 
-      <h3 class="subsection-title">3.1 The Stiff Mover</h3>
+      <h3 class="subsection-title" id="s3-1">3.1 The Stiff Mover</h3>
       <p><strong>Presentation:</strong> Rigid body, minimal hip rotation, moves look mechanical and blocky. Struggles on route types requiring body position changes.</p>
       <p><strong>Primary driver:</strong> Usually limited hip mobility (internal or external rotation) combined with over-reliance on upper body. Sometimes fear-driven — stiff movers often have higher anxiety on the wall.</p>
       <p><strong>Coaching approach:</strong> Hip mobility work off the wall. On-wall drills emphasising hip turn — flag first, then drop-knee. Climbing with deliberate over-rotation to break the pattern. Movement quality, not grade.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-9</p><p>A stiff mover and a fluid climber on the same short sequence, side by side.</p></div>
 
-      <h3 class="subsection-title">3.2 The Arm-Dependent Climber</h3>
+      <h3 class="subsection-title" id="s3-2">3.2 The Arm-Dependent Climber</h3>
       <p><strong>Presentation:</strong> Good upper body strength, over-pulls on moves that don't require it, feet are secondary. Gets pumped quickly. Good on powerful bouldering, poor endurance.</p>
       <p><strong>Primary driver:</strong> Footwork is underdeveloped relative to upper body. Confidence and control is in the hands, not the feet. This is a technique pattern that becomes entrenched because strength covers for it at lower grades.</p>
       <p><strong>Coaching approach:</strong> Silent feet drills, spot-stepping practice. Climbing slab. Deliberate footwork games (climb without hands on sections). Reducing hold difficulty to force attention to feet.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-10</p><p>An arm-dependent climber over-pulling with feet that skate or come off, then a silent feet drill on the same terrain.</p></div>
 
-      <h3 class="subsection-title">3.3 The Gravity Fighter</h3>
+      <h3 class="subsection-title" id="s3-3">3.3 The Gravity Fighter</h3>
       <p><strong>Presentation:</strong> Hips consistently behind and below the feet, centre of mass poorly positioned. Looks effortful. Everything is muscle, no position.</p>
       <p><strong>Primary driver:</strong> Failure to understand or use centre of mass positioning. Often combined with fear of committing weight over feet.</p>
-      <p><strong>Coaching approach:</strong> Slab climbing. Exercises that force weight over feet (stepping onto a high foothold while maintaining hip position). CLA constraints that make staying close to the wall the only viable strategy.</p>
+      <p><strong>Coaching approach:</strong> Slab climbing. Exercises that force weight over feet (stepping onto a high foothold while maintaining hip position). CLA constraints that make staying close to the wall the only viable strategy. On slab, see "Slab: move the weight before the foot" in 3.6.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-11</p><p>Side-on stills of the same position with the hips behind and below the feet, and with the hips over the feet.</p></div>
 
-      <h3 class="subsection-title">3.4 The Fatigued Mover Pattern</h3>
+      <h3 class="subsection-title" id="s3-4">3.4 The Fatigued Mover Pattern</h3>
       <p>Under fatigue, athletes tend to: rely more heavily on their stronger movement patterns, reduce range of motion, increase arm bend on rests, and lose foot precision. Filming both fresh and fatigued reveals which faults are technique-based (present always) and which are endurance-based (emerge under load). This distinction drives very different programme responses.</p>
+      <p>Late in a route, also watch the elbows. If they start lifting and moving out to the sides, the athlete has often stopped using the shoulder blades and big back muscles and is relying on the smaller muscles around the shoulder and elbow. Cue it in the moment, and add shoulder blade control under fatigue to their training.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-12</p><p>Split screen of the same section climbed fresh and then fatigued, showing bent arms on rests, lost foot precision and elbows flaring.</p></div>
+
+      <h3 class="subsection-title" id="s3-5">3.5 The Single-Grip Specialist</h3>
+      <p><strong>Presentation:</strong> Strong, experienced climber, often mostly indoors, who defaults to one grip, very often the three-finger open drag. On video they avoid closing the hand, or switch to a crimp late and then lose it a move or two later.</p>
+      <p><strong>Primary driver:</strong> Usually not raw strength. The limiter is tolerance and coordination in the grips they rarely use.</p>
+      <p><strong>Coaching approach:</strong> Add time under tension in the neglected grip, for example a few sets of continuous traversing on the wall in a closed-hand position each session. Build it up gradually, as the fingers need time to adapt to a grip they don't often load.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-13</p><p>The same hold taken with a three-finger open drag and with a closed crimp, side by side.</p></div>
+
+      <h3 class="subsection-title" id="s3-6">3.6 Technique Faults to Watch For</h3>
+      <p>These techniques come up on almost every wall, and the same faults show up again and again on video. Several of them share one theme: a hold or position only works when the body creates tension and pressure through it at the right moment.</p>
+
+      <p class="sub-label">Drop knees</p>
+      <p>A good drop knee pulls the hips into the wall, puts the centre of mass over the feet and takes load off the arms and core. It needs two things. The first is enough hip internal rotation to turn the knee in first, then push through the foot. Climbers who lack that range tend to twist and push at the same time, which may put more strain through the knee. The second is outward pressure: the climber pushes out through both feet, pressing them apart, which pins the hips to the wall and allows a controlled reach. A drop knee with passive feet tends to slip. It is also a skill that takes years to refine, from choosing the right drop-knee position to how hard to push and how to time the hips and shoulders together.</p>
+      <p><strong>On video, look for:</strong> the twist and the push happening as one movement, and feet that stay passive once the knee has turned in. If the athlete can't get into the position at all, see the hip internal rotation work in 3.7.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-14</p><p>A drop knee done well (turn the knee in, then push out through both feet) next to one where the twist and push happen together and the foot slips.</p></div>
+
+      <p class="sub-label">Heel hooks and toe hooks</p>
+      <p>A weak toe hook is often a tension problem, not a weak ankle. Look for a relaxed, sagging leg instead of tension running from the toe through the hip to the trunk, and for the climber using only the tip of the toe instead of more of the foot. On heel hooks, look at the hips: if the weight stays behind or below the heel, the hook feels weak. Pulling the hips towards the heel, and using the side of the heel with the toe turned out, usually fixes it.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-15</p><p>Heel hook with the hips behind the heel and with the hips pulled towards the heel; toe hook with a sagging leg and with tension from toe to hip.</p></div>
+
+      <p class="sub-label">Feet cutting on steep deadpoints</p>
+      <p>When the feet cut loose on steep deadpoints, the usual explanation is a weak core. Often the real issue is timing. The body swings away from the wall at the moment of the catch, and good climbers create tension from the toes through the back of the body (calves, hamstrings, glutes) at exactly that moment. Cue the athlete to pull with the toes as they reach, before prescribing more core exercises.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-16</p><p>Slow motion of a steep deadpoint where the feet cut, then the same move with the athlete pulling with the toes as they reach.</p></div>
+
+      <p class="sub-label">Dynos and barn doors</p>
+      <p>Two faults are common on dynamic moves. First, the climber straightens their legs before moving the hips up and in towards the wall, which sends them out instead of up. Second, the body barn-doors (swings open) on the catch because nothing counters the rotation. Cue "hips in, then drive", and on the catch use the opposite foot or hip to resist the swing.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-17</p><p>A dyno with the legs driving first and the climber pushed out from the wall, then "hips in, then drive"; plus a barn door on the catch and the same catch held with the opposite foot.</p></div>
+
+      <p class="sub-label">Slab: move the weight before the foot</p>
+      <p>On slab, reaching for a distant foothold fails when the climber's weight is in the wrong place before the foot starts moving. As soon as the centre of mass drifts outside the base of support, gravity starts to rotate them off the wall. Coach athletes to shift their weight over the supporting foot first, then move the free foot. On video, look for the hips moving after the foot has already left.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-18</p><p>Side-on slab footage of a climber moving the foot first and rotating off, then shifting the weight over the standing foot before stepping.</p></div>
+
+      <h3 class="subsection-title" id="s3-7">3.7 From Movement Fault to Targeted Training</h3>
+      <p>When video shows that an athlete can't get into a position, the fix is often strength or mobility in that specific position, plus practice on the wall. Remember the difference between flexibility (how far a joint can be stretched) and mobility (being able to move into a position and control it there): it is mobility that the wall asks for. Use this table as a starting list of things to try, not a set of tested programmes.</p>
+      <div class="lesson-table-wrap">
+        <table class="lesson-table">
+          <tr><th>What you see on video</th><th>What to train off the wall</th></tr>
+          <tr><td>Can't get into a drop knee</td><td>Hip internal rotation strength, for example 90/90 lift-offs</td></tr>
+          <tr><td>High steps fall short or pull the hips away from the wall</td><td>Loaded hip flexion exercises, such as lifting the knee against resistance</td></tr>
+          <tr><td>Can't rock over onto a high foot</td><td>Ankle dorsiflexion mobility in a lunge position</td></tr>
+          <tr><td>Weak or slipping heel hooks</td><td>Hamstring and glute strength in hooking positions, including the inner hamstrings</td></tr>
+          <tr><td>Struggles on gastons</td><td>Pulley or band gastons (pulling with a bent elbow while turning the arm inwards)</td></tr>
+          <tr><td>Can't turn the hand into underclings</td><td>Wrist and forearm rotation (supination) range</td></tr>
+          <tr><td>Can't hold bat hangs or toe-hook positions</td><td>Shin and ankle strength, such as heel walks and tib raises</td></tr>
+          <tr><td>Loses compression moves</td><td>Isometric squeezes, for example squeezing a ball or block between the hands or knees</td></tr>
+        </table>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M3-19</p><p>Short demo clips (or thumbnails in the table, as in Module 2) of 90/90 lift-offs, loaded hip flexion, the dorsiflexion lunge, band gastons and tib raises.</p></div>
+      <div class="callout callout-teal">
+        <p class="callout-label">When to Refer</p>
+        <p>This table is for positions an athlete can't get into or hold. If a position is painful rather than just difficult, don't train through it. Refer the athlete to a physiotherapist or sports doctor.</p>
+      </div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" id="s4">
       <h2 class="section-title">Section 4: Delivering Video Feedback</h2>
 
-      <h3 class="subsection-title">4.1 The Feedback Session Structure</h3>
+      <h3 class="subsection-title" id="s4-1">4.1 The Feedback Session Structure</h3>
       <ol>
         <li><strong>Ask first.</strong> Before showing the athlete anything, ask what they noticed. 'What did that feel like?' 'What do you think happened at that move?' This activates self-monitoring and sets the stage for a learning conversation rather than a correction session.</li>
         <li><strong>Show the successful attempt first.</strong> If you have one — show what good looks like before showing what needs work. Athletes need to see themselves moving well.</li>
@@ -210,8 +297,9 @@
         <li><strong>Show, don't just tell.</strong> Use the frame-by-frame. Draw on it. Point to the hip position, the foot drift, the shoulder elevation. Seeing beats hearing.</li>
         <li><strong>End with what to try next.</strong> Translate the observation into one specific action: 'Next time, try turning your left hip before you reach.' Not 'work on your hip position.'</li>
       </ol>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M3-20</p><p>Coach and athlete reviewing footage together on a phone or tablet, with a line drawn on the frame at the hips.</p></div>
 
-      <h3 class="subsection-title">4.2 Language That Lands</h3>
+      <h3 class="subsection-title" id="s4-2">4.2 Language That Lands</h3>
       <div class="lesson-table-wrap">
         <table class="lesson-table">
           <tr><th>Instead of…</th><th>Try…</th><th>Why It's Better</th></tr>
@@ -222,8 +310,8 @@
         </table>
       </div>
 
-      <h3 class="subsection-title">4.3 Athlete Consent and Comfort</h3>
-      <p>Always ask permission before filming athletes, especially in group settings. Some athletes are self-conscious about their movement on camera. Normalise it as a standard coaching tool — something all serious athletes use, not a remedial activity. If an athlete is uncomfortable with the footage being shared or stored, honour that.</p>
+      <h3 class="subsection-title" id="s4-3">4.3 Athlete Consent and Comfort</h3>
+      <p>Always ask permission before filming athletes, especially in group settings, and get a parent's or guardian's consent for anyone under 18 (see "Filming on Your Own Phone" in Section 1). Some athletes are self-conscious about their movement on camera. Normalise it as a standard coaching tool — something all serious athletes use, not a remedial activity. If an athlete is uncomfortable with the footage being shared or stored, honour that.</p>
     </div>
 
     <div class="summary-block">
@@ -231,10 +319,13 @@
       <p class="summary-sub">Movement Analysis &amp; Video Coaching</p>
       <h3>Key Takeaways</h3>
       <ul class="takeaway-list">
-        <li>Filming setup determines analysis quality — two angles, stable camera, adequate resolution.</li>
+        <li>Filming setup determines analysis quality — choose the angle for the job, use a stable camera and adequate resolution, and frame the whole move, including the catch.</li>
+        <li>Get permission before you film, and a parent's or guardian's consent for under-18s. Keep footage private and delete it when it's no longer needed.</li>
         <li>Analyse joint by joint from the ground up. Feet before hands; proximal before you blame distal.</li>
-        <li>Always look for the primary fault — the driver. Secondary compensations are symptoms, not causes.</li>
-        <li>Common intermediate patterns: stiff mover, arm-dependent, gravity fighter. Each has a different primary driver and coaching response.</li>
+        <li>Always look for the primary fault — the driver. Secondary compensations are symptoms, not causes. Check position before assuming a move needs more strength.</li>
+        <li>Common intermediate patterns: stiff mover, arm-dependent, gravity fighter and single-grip specialist. Each has a different primary driver and coaching response.</li>
+        <li>Many technique faults (drop knees, hooks, cutting feet, dynos, slab) come down to tension, pressure or weight in the right place at the right moment.</li>
+        <li>When an athlete can't get into a position, train mobility and strength in that position off the wall, and practise it on the wall.</li>
         <li>Film both fresh and fatigued to separate technique faults from endurance-based breakdown.</li>
         <li>Feedback structure: ask first, show success first, one thing at a time, end with a specific action.</li>
         <li>Language matters. Specific and observable beats global and evaluative.</li>
@@ -251,11 +342,16 @@
           <tr><td>Joint-by-Joint Analysis</td><td>Systematic movement assessment from distal to proximal or ground-up, ensuring all segments are evaluated before conclusions are drawn</td></tr>
           <tr><td>External Attentional Focus</td><td>Directing an athlete's attention to the effect of their movement (hold, wall, outcome) rather than to their body parts</td></tr>
           <tr><td>60fps</td><td>Sixty frames per second — minimum recommended frame rate for meaningful slow-motion movement analysis</td></tr>
+          <tr><td>DIP Joint</td><td>The joint nearest the fingertip; whether it extends or stays curled on small edges changes how the finger takes load</td></tr>
+          <tr><td>Twist-Lock</td><td>A lock-off with the hip turned into the wall, which shortens the reach and takes load off the pulling arm</td></tr>
+          <tr><td>Barn Door</td><td>The body swinging open away from the wall, like a door on a hinge, when nothing counters the rotation</td></tr>
+          <tr><td>Mobility</td><td>The ability to move into a position and control it there, as opposed to flexibility, which is how far a joint can be stretched</td></tr>
         </table>
       </div>
     </div>
 
-    <div class="quiz-footer">
+    
+<div class="quiz-footer">
       <p>When you're ready, complete the quiz to progress to Module 04. You need 80% to unlock the next module.</p>
       <a class="quiz-btn" href="../module-03-quiz.html">Take the Quiz →</a>
       <p class="quiz-note">The quiz covers all four sections of this lesson.</p>
