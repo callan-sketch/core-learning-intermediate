@@ -27,6 +27,7 @@ var LINKS_LOCKED = true;
     var href = el.getAttribute('href') || '';
     return (href.charAt(0) === '#' && href.length > 1) || href.indexOf('Assets/Images/') !== -1 ||
       href.indexOf('corelearning.co.za/resources/advanced-climbing-assessment') !== -1 ||  // the assessment form
+      href.indexOf('instagram.com/p/') !== -1 ||  // source posts cited in the lesson text
       /(^|\/)dashboard\.html$/.test(href) ||      // back to the dashboard
       /^lessons\/module-0\d\.html$/.test(href);  // dashboard cards the dashboard itself opens (EDITOR_OPEN_MODULES)
   }
