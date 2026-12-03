@@ -108,9 +108,106 @@
   .cell-thumb + .cell-thumb { margin-top: 8px; }
   .thumb-label { display: block; font-size: 11px; color: var(--ink-mute); margin-top: 3px; }
   .lesson-figure a { display: block; }
-  .report-placeholder { border: 2px dashed var(--line); border-radius: 10px; padding: 22px 20px; margin: 10px 0 0; background: var(--cream); }
-  .report-placeholder .callout-label { color: var(--ink-mute); }
-  .report-placeholder p { margin: 0 0 6px; font-size: 14px; color: var(--ink-mute); }
+  /* 4.1 example report slideshow */
+  .report-deck { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
+  .rd-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--navy); color: var(--white); padding: 12px 18px; }
+  .rd-title { font-family: 'Fraunces', Georgia, serif; font-size: 15.5px; font-weight: 600; }
+  .rd-badge { display: inline-block; font-family: 'Inter', system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--terracotta); color: var(--white); border-radius: 999px; padding: 2px 9px; margin-right: 6px; vertical-align: 2px; }
+  .rd-count { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.75); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rd-viewport { overflow: hidden; transition: height 0.35s ease; touch-action: pan-y; }
+  .rd-track { display: flex; align-items: flex-start; transition: transform 0.4s ease; will-change: transform; }
+  .rd-track.rd-dragging { transition: none; }
+  .rd-slide { flex: 0 0 100%; min-width: 0; padding: 20px 22px 18px; }
+  .rd-slide[aria-hidden="true"] { visibility: hidden; }
+  .rd-slide.rd-near { visibility: visible; }
+  .rd-eyebrow { font-size: 11.5px !important; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal) !important; font-weight: 700; margin: 0 0 6px !important; }
+  .rd-eyebrow small { font-size: inherit; color: var(--ink-mute); font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .rd-h { font-size: 21px; margin: 0 0 14px; line-height: 1.25; }
+  .rd-h-sm { font-size: 17px; }
+  .report-deck p { font-size: 14px; margin: 0 0 10px; }
+  .rd-profile { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rd-profile > div { background: var(--cream); border-radius: 10px; padding: 8px 14px; font-size: 14px; color: var(--ink); }
+  .rd-profile > div span { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 2px; }
+  .rd-profile .rd-wide { grid-column: 1 / -1; }
+  .rd-ph { color: var(--terracotta); font-style: italic; }
+  .rd-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--line); }
+  table.rd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.rd-table th { background: var(--navy); color: var(--white); text-align: left; padding: 9px 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  table.rd-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--ink); }
+  table.rd-table tr:last-child td { border-bottom: none; }
+  table.rd-table tr:nth-child(even) td { background: var(--cream); }
+  table.rd-table td:first-child { font-weight: 600; color: var(--navy); }
+  table.rd-table td.rd-now { font-weight: 700; color: var(--navy); background: var(--teal-soft) !important; white-space: nowrap; }
+  table.rd-table td small { display: block; font-size: 11px; color: var(--ink-mute); }
+  table.rd-table td.rd-na { font-size: 11.5px; color: var(--ink-mute); font-style: italic; }
+  .rd-up, .rd-down, .rd-flat, .rd-above, .rd-level { display: inline-block; border-radius: 999px; padding: 1px 9px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .rd-up { background: #e3f2e6; color: #2f7a43; }
+  .rd-down { background: var(--terracotta-soft); color: #b0532a; }
+  .rd-flat { background: var(--cream); color: var(--ink-mute); border: 1px solid var(--line); }
+  .rd-above { background: var(--teal-soft); color: var(--teal); }
+  .rd-level { background: var(--cream); color: var(--navy); border: 1px solid var(--line); }
+  .report-deck p.rd-key, .report-deck p.rd-small { font-size: 12px; color: var(--ink-mute); margin: 10px 0 0; line-height: 1.55; }
+  .rd-key .rd-up, .rd-key .rd-down, .rd-key .rd-above { font-size: 11px; padding: 0 7px; }
+  .rd-chart { display: grid; gap: 7px; margin: 4px 0 0; }
+  .rd-bar { display: grid; grid-template-columns: 118px 1fr 58px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .rd-bl { color: var(--navy); font-weight: 600; line-height: 1.25; }
+  .rd-bt { position: relative; height: 18px; background: var(--cream); border-radius: 5px; }
+  .rd-bt i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 5px; background: var(--teal); }
+  .rd-bar b { font-weight: 700; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+  .rd-vs .rd-bt::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: 40%; border-left: 2px dashed var(--navy); opacity: 0.55; }
+  .rd-diff .rd-bt::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 2px solid var(--navy); opacity: 0.35; }
+  .rd-diff .rd-bt i.pos { left: 50%; background: #3f9a59; border-radius: 0 5px 5px 0; }
+  .rd-diff .rd-bt i.neg { left: auto; right: 50%; background: var(--terracotta); border-radius: 5px 0 0 5px; }
+  .rd-diff .rd-bt i.rd-cap { background: repeating-linear-gradient(135deg, #3f9a59 0 8px, #6fbf86 8px 12px); }
+  .rd-bar b.pos { color: #2f7a43; } .rd-bar b.neg { color: #b0532a; }
+  .rd-load .rd-bt i.pos { background: var(--teal); } .rd-load .rd-bt i.neg { background: var(--terracotta); }
+  .rd-load .rd-bar { grid-template-columns: 130px 1fr 62px; }
+  .rd-cards { display: grid; gap: 10px; }
+  .rd-card { border-radius: 10px; padding: 12px 14px; border-left: 4px solid var(--teal); background: var(--teal-soft); }
+  .rd-card strong { display: block; color: var(--navy); font-size: 14.5px; margin-bottom: 3px; }
+  .rd-card strong em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); background: var(--navy); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+  .report-deck .rd-card p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+  .rd-card.rd-good { border-left-color: #3f9a59; background: #eef7f0; }
+  .rd-card.rd-watch { border-left-color: var(--terracotta); background: var(--terracotta-soft); }
+  .rd-card.rd-plan { border-left-color: var(--navy); background: var(--cream); }
+  .rd-dates { display: grid; gap: 14px; }
+  .rd-date { display: flex; gap: 14px; align-items: flex-start; }
+  .rd-date strong { color: var(--navy); font-size: 15px; }
+  .rd-date p { margin: 3px 0 0; font-size: 13.5px; }
+  .rd-cal { flex: 0 0 62px; text-align: center; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; color: var(--navy); line-height: 1; padding-bottom: 8px; background: var(--white); }
+  .rd-cal span { display: block; background: var(--terracotta); color: var(--white); font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 0; margin-bottom: 7px; }
+  .rd-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 12px; border-top: 1px solid var(--line); background: var(--cream); }
+  .rd-btn { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--navy); color: var(--white); font-size: 20px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s, opacity 0.15s; }
+  .rd-btn:hover:not(:disabled) { background: var(--teal); }
+  .rd-btn:disabled { opacity: 0.25; cursor: default; }
+  .rd-btn:focus-visible, .rd-dot:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+  .rd-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .rd-dot { width: 9px; height: 9px; padding: 0; border: none; border-radius: 999px; background: #cfcbc2; cursor: pointer; transition: width 0.2s, background 0.2s; }
+  .rd-dot[aria-selected="true"] { width: 22px; background: var(--terracotta); }
+  @media (prefers-reduced-motion: reduce) { .rd-track, .rd-viewport { transition: none; } }
+  @media (max-width: 560px) {
+    .report-deck { margin-left: -8px; margin-right: -8px; }
+    .rd-top { padding: 10px 14px; } .rd-title { font-size: 14px; }
+    .rd-slide { padding: 16px 14px 14px; }
+    .rd-h { font-size: 19px; } .rd-h-sm { font-size: 16px; }
+    .rd-when { display: none; }
+    .rd-profile { gap: 7px; }
+    .rd-profile > div { padding: 7px 10px; font-size: 13px; line-height: 1.45; }
+    .rd-profile > div span { font-size: 10px; }
+    table.rd-table { font-size: 11.5px; } table.rd-table th, table.rd-table td { padding: 6px 5px; line-height: 1.35; }
+    table.rd-table th { white-space: normal; font-size: 10.5px; vertical-align: bottom; }
+    table.rd-table td small { font-size: 10px; }
+    table.rd-table td.rd-na { font-size: 10.5px; }
+    .rd-up, .rd-down, .rd-flat, .rd-above, .rd-level { font-size: 11px; padding: 1px 6px; }
+    .rd-table-wrap { border-radius: 8px; }
+    .rd-card { padding: 10px 12px; }
+    .report-deck .rd-card p { font-size: 13px; line-height: 1.5; }
+    .rd-card strong { font-size: 14px; }
+    .rd-card strong em { display: table; margin: 4px 0 2px; }
+    .rd-bar, .rd-load .rd-bar { grid-template-columns: 92px 1fr 50px; gap: 7px; font-size: 11.5px; }
+    .rd-dot { width: 7px; height: 7px; } .rd-dot[aria-selected="true"] { width: 16px; }
+    .rd-dots { gap: 5px; }
+  }
   .callout p + p { margin-top: 8px; }
   @media (max-width: 600px) {
     .side-fig, .side-fig.side-pair, .side-fig.side-lg, .li-fig { float: none; width: auto; max-width: 320px; margin: 10px auto 16px; }
@@ -125,7 +222,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
 <script src="../dev.js?v=20261130b"></script>
-<script src="link-lock.js?v=20261130b"></script>
+<script src="link-lock.js?v=20261203a"></script>
 </head>
 <body>
 <nav class="site-nav">
@@ -422,9 +519,162 @@
       </div>
 
       <h3 class="subsection-title" id="s4-1">4.1 Example Assessment Report</h3>
-      <div class="report-placeholder">
-        <p class="callout-label">Example report coming soon</p>
-        <p>A worked example of a complete athlete assessment report will be added here, following the structure above.</p>
+      <p>Below is a complete example report for an 18-year-old climber, Jane Doe, after two testing sessions. It follows the seven-part structure above. Use the arrows (or swipe on a phone) to move through it.</p>
+      <div class="report-deck" id="report-deck" role="region" aria-roledescription="carousel" aria-label="Example assessment report: Jane Doe">
+        <div class="rd-top">
+          <div class="rd-title"><span class="rd-badge">Example report</span> Jane Doe<span class="rd-when"> · Nov/Dec 2026</span></div>
+          <div class="rd-count" aria-live="polite"><span class="rd-cur">1</span> / <span class="rd-total">11</span></div>
+        </div>
+        <div class="rd-viewport">
+          <div class="rd-track">
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Athlete profile">
+              <p class="rd-eyebrow">1 · Athlete profile</p>
+              <h4 class="rd-h">Jane Doe</h4>
+              <div class="rd-profile">
+                <div><span>Age</span>18, female (born 2008)</div>
+                <div><span>Tested</span>Mon 30 Nov and Wed 2 Dec 2026</div>
+                <div><span>Coach</span>John Doe</div>
+                <div><span>Body weight</span>60 kg</div>
+                <div><span>Current grade</span><em class="rd-ph">to be added</em></div>
+                <div><span>Years climbing</span><em class="rd-ph">to be added</em> · assessed with us since January 2022</div>
+                <div class="rd-wide"><span>Training history</span>Week 1 of your strength phase (1st phase bouldering programme, 30 Nov to 3 Jan). Shoulder injury in April 2026.</div>
+                <div class="rd-wide"><span>Goals</span><em class="rd-ph">to be added</em></div>
+              </div>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Test results: strength and core">
+              <p class="rd-eyebrow">2 · Test results <small>(strength and core)</small></p>
+              <div class="rd-table-wrap">
+                <table class="rd-table">
+                  <thead><tr><th>Test</th><th>Now</th><th>Last test</th><th>Change</th><th>Female 18+ avg</th></tr></thead>
+                  <tbody>
+                    <tr><td>Weighted 2RM pull-up</td><td class="rd-now">+30 kg</td><td>+24 kg <small>Oct 2024</small></td><td><span class="rd-up">+6 kg</span></td><td class="rd-na">No average yet</td></tr>
+                    <tr><td>Ring rows, max reps</td><td class="rd-now">21</td><td>18 <small>Oct 2024</small></td><td><span class="rd-up">+3</span></td><td class="rd-na">No average yet</td></tr>
+                    <tr><td>Push-ups in 1 minute</td><td class="rd-now">28</td><td>33 <small>Apr 2026</small></td><td><span class="rd-down">−5</span></td><td><span class="rd-above">23.4</span></td></tr>
+                    <tr><td>Hanging L-sit</td><td class="rd-now">50 s</td><td>17 s <small>Apr 2026</small></td><td><span class="rd-up">+33 s</span></td><td><span class="rd-above">20.3 s</span></td></tr>
+                    <tr><td>Hollow body hold</td><td class="rd-now">70 s</td><td>90 s <small>Oct 2024</small></td><td><span class="rd-down">−20 s</span></td><td><span class="rd-level">70 s</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="rd-key"><span class="rd-up">green</span> better than last time · <span class="rd-down">orange</span> worse · in the average column, <span class="rd-above">teal</span> means you are above it</p>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Test results: fingers and body">
+              <p class="rd-eyebrow">2 · Test results <small>(fingers and body)</small></p>
+              <div class="rd-table-wrap">
+                <table class="rd-table">
+                  <thead><tr><th>Test</th><th>Now</th><th>Last test</th><th>Change</th><th>Female 18+ avg</th></tr></thead>
+                  <tbody>
+                    <tr><td>20mm two-arm hang, bodyweight</td><td class="rd-now">35 s</td><td>50 s <small>Oct 2024</small></td><td><span class="rd-down">−15 s</span></td><td><span class="rd-above">23.8 s</span></td></tr>
+                    <tr><td>One-arm slot hang, right</td><td class="rd-now">20 s</td><td>21 s <small>Apr 2026</small></td><td><span class="rd-down">−1 s</span></td><td><span class="rd-above">17.5 s</span></td></tr>
+                    <tr><td>One-arm slot hang, left</td><td class="rd-now">13 s</td><td>10 s <small>Apr 2026</small></td><td><span class="rd-up">+3 s</span></td><td><span class="rd-above">10.0 s</span></td></tr>
+                    <tr><td>Weighted 20mm hang, 7 s</td><td class="rd-now">+22.5 kg</td><td>+27.5 kg <small>Oct 2024</small></td><td><span class="rd-down">−5 kg</span></td><td class="rd-na">No average yet</td></tr>
+                    <tr><td>Repeaters 7:3</td><td class="rd-now">140 s</td><td>127 s <small>Apr 2026</small></td><td><span class="rd-up">+13 s</span></td><td><span class="rd-above">66 s</span></td></tr>
+                    <tr><td>Body weight</td><td class="rd-now">60 kg</td><td>59 kg <small>Apr 2026</small></td><td><span class="rd-flat">+1 kg</span></td><td><span class="rd-level">59.0 kg</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="rd-key">Both finger tests were done in a half crimp. No load was logged for the repeaters, so they are compared with bodyweight repeaters. Height and wingspan were not retested.</p>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Chart: you compared with the average">
+              <p class="rd-eyebrow">2 · Test results <small>(you vs the average)</small></p>
+              <h4 class="rd-h rd-h-sm">How you compare with the female 18+ average</h4>
+              <div class="rd-chart rd-vs" aria-label="Your result as a percentage of the group average">
+                <div class="rd-bar"><span class="rd-bl">L-sit</span><span class="rd-bt"><i style="width:98.8%"></i></span><b>247%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Repeaters</span><span class="rd-bt"><i style="width:84.8%"></i></span><b>212%</b></div>
+                <div class="rd-bar"><span class="rd-bl">20mm hang</span><span class="rd-bt"><i style="width:58.8%"></i></span><b>147%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Slot hang, left</span><span class="rd-bt"><i style="width:52%"></i></span><b>130%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Push-ups</span><span class="rd-bt"><i style="width:48%"></i></span><b>120%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Slot hang, right</span><span class="rd-bt"><i style="width:45.6%"></i></span><b>114%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Hollow body</span><span class="rd-bt"><i style="width:40%"></i></span><b>100%</b></div>
+              </div>
+              <p class="rd-key">The dashed line is the group average (100%). The group is small (16 assessments, mostly adult recreational climbers), so treat it as a rough guide. Your own previous results are the better measure of progress.</p>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Chart: change since your last test">
+              <p class="rd-eyebrow">2 · Test results <small>(change since last test)</small></p>
+              <h4 class="rd-h rd-h-sm">What has moved since your last test</h4>
+              <div class="rd-chart rd-diff" aria-label="Percentage change since your last test">
+                <div class="rd-bar"><span class="rd-bl">L-sit</span><span class="rd-bt"><i class="pos rd-cap" style="width:50%"></i></span><b class="pos">+194%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Slot hang, left</span><span class="rd-bt"><i class="pos" style="width:30%"></i></span><b class="pos">+30%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Weighted pull-up</span><span class="rd-bt"><i class="pos" style="width:25%"></i></span><b class="pos">+25%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Ring rows</span><span class="rd-bt"><i class="pos" style="width:17%"></i></span><b class="pos">+17%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Repeaters</span><span class="rd-bt"><i class="pos" style="width:10%"></i></span><b class="pos">+10%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Slot hang, right</span><span class="rd-bt"><i class="neg" style="width:5%"></i></span><b class="neg">−5%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Push-ups</span><span class="rd-bt"><i class="neg" style="width:15%"></i></span><b class="neg">−15%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Weighted hang</span><span class="rd-bt"><i class="neg" style="width:18%"></i></span><b class="neg">−18%</b></div>
+                <div class="rd-bar"><span class="rd-bl">Hollow body</span><span class="rd-bt"><i class="neg" style="width:22%"></i></span><b class="neg">−22%</b></div>
+                <div class="rd-bar"><span class="rd-bl">20mm hang</span><span class="rd-bt"><i class="neg" style="width:30%"></i></span><b class="neg">−30%</b></div>
+              </div>
+              <p class="rd-key">Bars to the right improved, bars to the left dropped. The L-sit bar is cut off at +50% so the others stay readable.</p>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Strength summary">
+              <p class="rd-eyebrow">3 · Strength summary</p>
+              <h4 class="rd-h">What you do well</h4>
+              <div class="rd-cards">
+                <div class="rd-card rd-good"><strong>Pulling strength</strong><p>Your +30 kg two-rep pull-up means you are pulling 1.5 times your body weight for two reps, 6 kg more than your last test. Your ring rows are up too, from 18 to 21.</p></div>
+                <div class="rd-card rd-good"><strong>Core compression</strong><p>Your 50 second hanging L-sit is the standout result of the session and about two and a half times the group average. It means you can keep your feet on steep ground and lift them high into heel and toe hooks.</p></div>
+                <div class="rd-card rd-good"><strong>Finger endurance</strong><p>Your repeaters (2 minutes 20 seconds, half crimp) are 13 seconds better than in April and about twice the group average.</p></div>
+              </div>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Primary limiter">
+              <p class="rd-eyebrow">4 · Primary limiter</p>
+              <h4 class="rd-h">Maximum finger strength</h4>
+              <p>Your 7 second 20mm hang is +22.5 kg, down 5 kg from your last weighted test, and your bodyweight 20mm hang is down from 50 to 35 seconds. Your pulling has kept improving, so your fingers are now behind your arms:</p>
+              <div class="rd-chart rd-load" aria-label="Total load: pulling 90 kg, hanging 82.5 kg">
+                <div class="rd-bar"><span class="rd-bl">Pull-up (2 reps)</span><span class="rd-bt"><i class="pos" style="width:100%"></i></span><b>90 kg</b></div>
+                <div class="rd-bar"><span class="rd-bl">20mm hang (7 s)</span><span class="rd-bt"><i class="neg" style="width:91.7%"></i></span><b>82.5 kg</b></div>
+              </div>
+              <p class="rd-small">Total load, body weight plus added weight.</p>
+              <p>Because your repeaters are strong, the problem is top-end strength, not endurance. On hard climbing, this is the quality most likely to stop you before your arms or core do.</p>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Secondary targets">
+              <p class="rd-eyebrow">5 · Secondary targets</p>
+              <h4 class="rd-h">Worth attention over the next few months</h4>
+              <div class="rd-cards">
+                <div class="rd-card rd-watch"><strong>Left-right balance</strong><p>Your left one-arm slot hang (13 s) is 35% shorter than your right (20 s). The left side is up 3 seconds since April, when you had the shoulder injury, but the gap needs to close before you load it hard.</p></div>
+                <div class="rd-card rd-watch"><strong>Pushing and trunk control</strong><p>Your push-ups are down from 33 to 28 and your hollow body hold from 90 to 70 seconds. Both are still at or above average, but they have slipped while you have focused on pulling, and they help protect your shoulders.</p></div>
+              </div>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Programme recommendations: fingers">
+              <p class="rd-eyebrow">6 · Programme recommendations <small>(fingers)</small></p>
+              <h4 class="rd-h rd-h-sm">These fit into your current strength phase</h4>
+              <div class="rd-cards">
+                <div class="rd-card rd-plan"><strong>Max hangs <em>twice a week</em></strong><p>20mm edge, half crimp. 5 sets of 10 seconds at +17.5 kg, with 3 minutes' rest between sets. Add 2.5 kg once all 5 sets feel solid. Do them at the start of a session, on different days from your hardest bouldering.</p></div>
+                <div class="rd-card rd-plan"><strong>Repeaters <em>once a week</em></strong><p>20mm edge, half crimp, at about +6 kg (80% of your max). 7 seconds on, 3 seconds off, for 6 reps; 4 sets with 3 minutes' rest.</p></div>
+              </div>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Programme recommendations: arms, shoulders and core">
+              <p class="rd-eyebrow">6 · Programme recommendations <small>(arms, shoulders and core)</small></p>
+              <div class="rd-cards">
+                <div class="rd-card rd-plan"><strong>Left arm and shoulder <em>twice a week</em></strong><p>Get the left shoulder checked first. Then 3 sets each of assisted one-arm hangs (10 s), one-arm lock-offs (5 s at 90°), single-arm rows (8 reps) and scapular pull-ups (8 reps). Start each exercise with your left arm and give it one extra set.</p></div>
+                <div class="rd-card rd-plan"><strong>Weighted pull-ups <em>once a week</em></strong><p>4 sets of 2 to 3 reps at +25 to +30 kg, with 3 minutes' rest. This holds your pulling strength while the fingers catch up.</p></div>
+                <div class="rd-card rd-plan"><strong>Antagonist and core <em>twice a week</em></strong><p>3 sets of push-ups (stop 2 reps short of failure), 3 sets of 8 overhead presses, and 3 hollow body holds of 45 to 60 seconds. Finish climbing sessions with 3 maximum L-sits.</p></div>
+              </div>
+            </section>
+
+            <section class="rd-slide" aria-roledescription="slide" aria-label="Next re-test">
+              <p class="rd-eyebrow">7 · Next re-test</p>
+              <div class="rd-dates">
+                <div class="rd-date"><div class="rd-cal"><span>Jan</span>11</div><div><strong>Monday 11 January 2027</strong><p>Weighted 20mm hang, repeaters and one-arm slot hangs, in the same grip as this test. Targets: +25 kg on the hang, and your left slot hang within 10% of your right.</p></div></div>
+                <div class="rd-date"><div class="rd-cal"><span>Mar</span>1</div><div><strong>Monday 1 March 2027</strong><p>The full assessment, including height and wingspan.</p></div></div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+        <div class="rd-nav">
+          <button type="button" class="rd-btn rd-prev" aria-label="Previous slide">&#8592;</button>
+          <div class="rd-dots" role="tablist" aria-label="Choose a slide"></div>
+          <button type="button" class="rd-btn rd-next" aria-label="Next slide">&#8594;</button>
+        </div>
       </div>
     </div>
 
@@ -494,6 +744,83 @@
     document.getElementById("page-content").style.display = "block";
   });
   document.getElementById("logout-btn").addEventListener("click", () => signOut(auth).then(() => window.location.href = "../index.html"));
+</script>
+<script>
+/* 4.1 example report slideshow: arrows, dots, swipe and keyboard */
+(function () {
+  var deck = document.getElementById('report-deck');
+  if (!deck) return;
+  var viewport = deck.querySelector('.rd-viewport');
+  var track = deck.querySelector('.rd-track');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.rd-slide'));
+  var prev = deck.querySelector('.rd-prev'), next = deck.querySelector('.rd-next');
+  var dotsWrap = deck.querySelector('.rd-dots'), cur = deck.querySelector('.rd-cur');
+  var n = slides.length, index = 0, dots = [];
+  deck.querySelector('.rd-total').textContent = n;
+  slides.forEach(function (s, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'rd-dot'; d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + (s.getAttribute('aria-label') || ''));
+    d.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(d); dots.push(d);
+  });
+  function fit() {
+    var h = slides[index].offsetHeight;
+    if (h) viewport.style.height = h + 'px';
+  }
+  function go(i) {
+    index = Math.max(0, Math.min(n - 1, i));
+    track.style.transform = 'translateX(' + (-100 * index) + '%)';
+    slides.forEach(function (s, j) {
+      s.setAttribute('aria-hidden', j === index ? 'false' : 'true');
+      s.classList.toggle('rd-near', Math.abs(j - index) <= 1);
+      if (j !== index) s.setAttribute('inert', ''); else s.removeAttribute('inert');
+    });
+    dots.forEach(function (d, j) { d.setAttribute('aria-selected', j === index ? 'true' : 'false'); d.tabIndex = j === index ? 0 : -1; });
+    prev.disabled = index === 0; next.disabled = index === n - 1;
+    cur.textContent = index + 1;
+    fit();
+  }
+  prev.addEventListener('click', function () { go(index - 1); });
+  next.addEventListener('click', function () { go(index + 1); });
+  deck.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(index - 1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { go(index + 1); e.preventDefault(); }
+  });
+  // Swipe (touch, pen or mouse drag)
+  var startX = null, startY = 0, dx = 0, horizontal = null;
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    startX = e.clientX; startY = e.clientY; dx = 0; horizontal = null;
+  });
+  viewport.addEventListener('pointermove', function (e) {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (horizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      horizontal = Math.abs(dx) > Math.abs(dy);
+      if (horizontal) { track.classList.add('rd-dragging'); try { viewport.setPointerCapture(e.pointerId); } catch (err) {} }
+    }
+    if (horizontal) {
+      var edge = (index === 0 && dx > 0) || (index === n - 1 && dx < 0);
+      var offset = edge ? dx / 3 : dx;
+      track.style.transform = 'translateX(calc(' + (-100 * index) + '% + ' + offset + 'px))';
+    }
+  });
+  function end() {
+    if (startX === null) return;
+    track.classList.remove('rd-dragging');
+    if (horizontal && Math.abs(dx) > Math.min(60, viewport.offsetWidth * 0.18)) go(index + (dx < 0 ? 1 : -1));
+    else if (horizontal) go(index);
+    startX = null; horizontal = null;
+  }
+  viewport.addEventListener('pointerup', end);
+  viewport.addEventListener('pointercancel', end);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(track);
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  go(0);
+})();
 </script>
 </body>
 </html>
