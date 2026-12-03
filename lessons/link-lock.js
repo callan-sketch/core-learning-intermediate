@@ -6,7 +6,8 @@
    the quiz, the dev bar, email or Instagram.
    Still working: jumps within the same page (#...), opening the
    module's own diagrams (Assets/Images/...), the Advanced Climbing
-   Assessment form, links back to the
+   Assessment form, the example report slideshow's arrows (Module 2,
+   4.1), links back to the
    dashboard, and the dashboard's open module cards. This file is also
    loaded by dashboard.html, so its other links are off too.
 
@@ -21,6 +22,7 @@ var LINKS_LOCKED = true;
   var MSG = 'Links are switched off while this module is being edited.';
 
   function allowed(el) {
+    if (el.closest && el.closest('.report-deck')) return true;  // example report slideshow controls
     if (el.tagName !== 'A') return false;
     var href = el.getAttribute('href') || '';
     return (href.charAt(0) === '#' && href.length > 1) || href.indexOf('Assets/Images/') !== -1 ||
