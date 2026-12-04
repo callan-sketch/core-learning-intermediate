@@ -83,11 +83,16 @@
   .quiz-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px; background: var(--terracotta); color: var(--white); font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(217,118,74,0.3); }
   .quiz-note { font-size: 12.5px; color: var(--ink-mute); margin-top: 14px; }
   @media (max-width: 560px) { .content-card { padding: 26px 20px; } .summary-block { padding: 24px 20px; } }
+  .media-ph { clear: both; border: 2px dashed var(--line); border-radius: 10px; background: var(--cream); padding: 12px 16px; margin: 6px 0 20px; }
+  .media-ph p { margin: 0; font-size: 13px; color: var(--ink-mute); }
+  .media-ph .media-ph-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .media-ph-video .media-ph-label { color: var(--terracotta); }
+  .drill-card p + p { margin-top: 10px; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
 <script src="../dev.js?v=20261130b"></script>
-<script src="link-lock.js?v=20261203a"></script>
+<script src="link-lock.js?v=20261204a"></script>
 </head>
 <body>
 <nav class="site-nav"><div class="site-nav-inner"><a class="site-logo" href="../dashboard.html">Core <span>Learning</span></a><button class="nav-link" id="logout-btn">Log out</button></div></nav>
@@ -105,6 +110,7 @@
     <div class="why-box">
       <p class="label">Why It Matters</p>
       <p>Programme design is where your assessment knowledge, coaching methodology, and understanding of physiology converge into something tangible: a training plan that moves an athlete from where they are to where they want to be. Done well, it is the most direct application of everything you have learned so far. Done poorly — usually through excessive volume, insufficient recovery, or mismatched training priorities — it produces injury, stagnation, or burnout.</p>
+      <p style="margin-top:10px">The good news is that a programme doesn't need to be clever to work. It needs to be hard enough, built on the athlete's real limiters, progressed sensibly and followed consistently. Most of this module is about getting those basics right.</p>
     </div>
 
     <h2 class="section-title">Learning Objectives</h2>
@@ -113,74 +119,115 @@
       <li>Apply load management principles to prevent overreaching and training injuries</li>
       <li>Understand and apply the main periodisation models relevant to intermediate climbers</li>
       <li>Balance multiple training qualities simultaneously without compromising recovery</li>
+      <li>Adjust a programme for in-season maintenance, older climbers and female climbers</li>
       <li>Select appropriate drills and workouts for specific performance targets, with understanding of what each develops</li>
     </ul>
 
     <div class="section-block">
-      <h2 class="section-title">Section 1: Load Management Principles</h2>
+      <h2 class="section-title" id="s1">Section 1: Load Management Principles</h2>
 
-      <h3 class="subsection-title">1.1 The Acute:Chronic Workload Ratio</h3>
+      <h3 class="subsection-title" id="s1-1">1.1 The Acute:Chronic Workload Ratio</h3>
       <p>The acute:chronic workload ratio (ACWR) compares the training load of the past week (acute load) to the average load of the past 4 weeks (chronic load). The ratio indicates how prepared the athlete is for their current training demand:</p>
       <ul>
-        <li><strong>ACWR 0.8–1.3:</strong> The 'sweet spot' — training is appropriately challenging relative to the athlete's prepared capacity</li>
+        <li><strong>ACWR 0.8–1.3:</strong> The ‘sweet spot’ — training is appropriately challenging relative to the athlete's prepared capacity</li>
         <li><strong>ACWR &gt;1.5:</strong> Spike zone — the athlete is doing significantly more than their recent average. Injury risk increases sharply above this threshold</li>
         <li><strong>ACWR &lt;0.8:</strong> Under-training relative to capacity — the athlete may be under-stimulated</li>
       </ul>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M4-1</p><p>Line chart of weekly training load over 8 weeks: one athlete building gradually and one with a sudden spike after a week off, with the 0.8–1.3 and &gt;1.5 ACWR bands shaded.</p></div>
+      <p>Treat these numbers as a guide, not a rule. The exact thresholds come mostly from team-sport research and have been questioned by other researchers, and nobody has worked out climbing-specific cut-offs. What holds up is the principle behind them: a sudden jump above what the athlete is used to is far riskier than a high load they have built up to.</p>
       <p>In climbing, training load is harder to quantify than in sports with clear external metrics (running distance, barbell load). Useful proxies: session RPE × duration (session load), number of hard routes/problems, hangboard volume (sets × reps × load). Whatever metric you choose, use it consistently.</p>
-
+      <p>Why bother tracking at all if the athlete can tell you how they feel? Because fatigue builds up quietly. Climbers often don't feel three hard weeks until week four, when a finger tweaks or motivation suddenly drops. A simple log of session effort × duration lets you see the load climbing before the athlete feels it, and gives you a reason to back off that doesn't rely on them admitting they are tired.</p>
       <div class="callout callout-terracotta">
         <p class="callout-label">Spikes Are the Biggest Risk</p>
         <p>Most training injuries in climbers are not caused by high chronic load — they are caused by rapid spikes above chronic load. A weekend climbing trip after a week off, a training camp after a deload, an enthusiastic surge at the start of a new training block. The tissue did not fail because it was trained — it failed because it was asked to do far more than it had been prepared for. Manage spikes first.</p>
       </div>
 
-      <h3 class="subsection-title">1.2 Finger Load Specifics</h3>
+      <h3 class="subsection-title" id="s1-2">1.2 Finger Load Specifics</h3>
       <p>Finger pulleys and tendons adapt more slowly than muscle. The rule of thumb: allow 3–4 weeks for significant muscular adaptation, but 12+ weeks for tendon adaptation to the same level of stimulus. This means an athlete can feel physically capable of more work before their connective tissue has adapted to handle it.</p>
+      <p>“Finger load” also isn't one thing. The fingers see three very different kinds of session:</p>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Session type</th><th>What the fingers experience</th><th>What it means for you</th></tr>
+        <tr><td>Fingerboard training</td><td>High force, but slow, controlled and low volume</td><td>A good stimulus for making tendons and pulleys stiffer and stronger, with manageable recovery</td></tr>
+        <tr><td>Board climbing</td><td>High force and explosive: sudden peaks, changes of direction, body swing</td><td>Probably the most mechanically stressful setting for pulleys, tendons and finger joints. Dose it carefully</td></tr>
+        <tr><td>High-volume easy climbing</td><td>Low peak force, but hundreds or thousands of grip cycles</td><td>Usually too light to make tissue stronger, yet enough to irritate tendon sheaths and joints. Many finger complaints follow a jump in volume, not one hard move</td></tr>
+      </table></div>
+      <p>So when you track load, note the type of session and the amount of climbing, not only how hard it felt. A week that “felt easy” but doubled the athlete's mileage is still a spike for the fingers.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M4-2</p><p>Three photos side by side: a controlled fingerboard hang, a dynamic move on a training board, and a long easy route, labelled with what each does to the fingers.</p></div>
+      <p>The second principle is that training is not testing. A test shows what an athlete can do today. Training has to give the body a reason to adapt while leaving enough in reserve to recover and come back for the next session. If every fingerboard session is loaded as heavy as possible, every session becomes a test. Most finger sessions should finish with something left in the tank, at around 7 out of 10 effort, with true maximum efforts saved for planned testing days.</p>
       <p>Practical guidelines:</p>
       <ul>
         <li>Increase finger load by no more than 10% per week</li>
         <li>Deload every 4th week (reduce volume to 50-60% of peak week)</li>
         <li>Never increase both intensity and volume simultaneously on fingerboard work</li>
+        <li>Keep most sessions sub-maximal; test, don't train, at true maximum</li>
         <li>At the first sign of finger soreness (not ache from climbing, but localised tendon pain), reduce load immediately — do not train through it</li>
+      </ul>
+
+      <h3 class="subsection-title" id="s1-3">1.3 Preparing for Specific Grips and the Wrist</h3>
+      <p>General finger strength doesn't fully prepare an athlete for every hold type. Two areas need their own attention.</p>
+      <p><strong>Pockets.</strong> Most climbers will meet pockets somewhere, and they have a reputation for hurting fingers. Build the base on the wall first: use pockets regularly at moderate grades before training them hard. On the fingerboard, short sub-maximal hangs (roughly 75–90% effort) stopped well short of failure give good results with less risk. Real pockets aren't perfectly round and placed just above your head, so in the build-up to a pocket-heavy goal, train on a board with pockets of different depths and shapes, not only on hangs.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M4-3</p><p>A training board with pockets of different depths and shapes, compared with a single round pocket on a hangboard.</p></div>
+      <p><strong>The wrist.</strong> The wrist takes a lot of load, in climbing and in daily life, and it is easy to forget in a programme. Three principles:</p>
+      <ul>
+        <li>Strengthen it through its whole range on the wall: side pulls, underclings and gastons, not just straight-down pulls</li>
+        <li>Add some forearm and wrist strength work off the wall</li>
+        <li>Avoid load spikes. If an undercling feels tweaky, don't give it ten more goes to failure. Build up slowly, and refer the athlete on if the pain keeps coming back</li>
       </ul>
     </div>
 
     <div class="section-block">
-      <h2 class="section-title">Section 2: Periodisation for Intermediate Climbers</h2>
+      <h2 class="section-title" id="s2">Section 2: Periodisation for Intermediate Climbers</h2>
 
-      <h3 class="subsection-title">2.1 The Mesocycle</h3>
+      <h3 class="subsection-title" id="s2-1">2.1 The Mesocycle</h3>
       <p>A mesocycle is a training block typically lasting 4–8 weeks, with a specific training emphasis. For intermediate climbers, most mesocycles follow a 3+1 structure: 3 weeks of progressive loading followed by 1 deload week. This balances stimulus and recovery over a medium timeframe.</p>
 
-      <h3 class="subsection-title">2.2 Sequential vs. Concurrent Training</h3>
-      <div class="lesson-table-wrap">
-        <table class="lesson-table">
-          <tr><th>Model</th><th>Structure</th><th>Best Used When</th></tr>
-          <tr><td>Sequential (Block Periodisation)</td><td>Focus on one or two qualities per block. Strength block → Endurance block → Performance block.</td><td>Athlete has a clear primary limiter, has adequate time (12+ weeks), is experienced enough to tolerate single-quality blocks</td></tr>
-          <tr><td>Concurrent (Mixed Periodisation)</td><td>Multiple qualities trained in every week, with varied emphasis. Most intermediate programmes use this.</td><td>Athlete cannot afford to let any quality decline significantly, recreational climbers, those with under 2 years structured training</td></tr>
-          <tr><td>Undulating</td><td>Intensity and volume alternate within the week or week-to-week (not long blocks).</td><td>Athlete with limited training time or high day-to-day variability in energy/availability</td></tr>
-        </table>
-      </div>
-
-      <h3 class="subsection-title">2.3 Sample 4-Week Intermediate Mesocycle (Concurrent)</h3>
-      <div class="lesson-table-wrap">
-        <table class="lesson-table">
-          <tr><th>Week</th><th>Climbing Sessions</th><th>Fingerboard</th><th>S&amp;C</th><th>Intensity</th></tr>
-          <tr><td>Week 1 (Intro)</td><td>3 × 90 min (1 skills, 2 volume)</td><td>2 × repeaters @ 60% max</td><td>2 × antagonist + core</td><td>Moderate</td></tr>
-          <tr><td>Week 2 (Build)</td><td>3 × 90 min (1 skills, 2 volume)</td><td>2 × repeaters @ 65% max</td><td>2 × antagonist + core</td><td>Moderate-High</td></tr>
-          <tr><td>Week 3 (Peak)</td><td>4 × 90 min (1 quality, 3 volume)</td><td>2 × max hangs or 3 × repeaters</td><td>2 × antagonist + core</td><td>High</td></tr>
-          <tr><td>Week 4 (Deload)</td><td>2 × 60 min (easy, skill focus)</td><td>1 × repeaters @ 50% max</td><td>1 × light antagonist</td><td>Low</td></tr>
-        </table>
-      </div>
-
+      <h3 class="subsection-title" id="s2-2">2.2 Sequential vs. Concurrent Training</h3>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Model</th><th>Structure</th><th>Best Used When</th></tr>
+        <tr><td>Sequential (Block Periodisation)</td><td>Focus on one or two qualities per block. Strength block → Endurance block → Performance block.</td><td>Athlete has a clear primary limiter, has adequate time (12+ weeks), is experienced enough to tolerate single-quality blocks</td></tr>
+        <tr><td>Concurrent (Mixed Periodisation)</td><td>Multiple qualities trained in every week, with varied emphasis. Most intermediate programmes use this.</td><td>Athlete cannot afford to let any quality decline significantly, recreational climbers, those with under 2 years structured training</td></tr>
+        <tr><td>Undulating</td><td>Intensity and volume alternate within the week or week-to-week (not long blocks).</td><td>Athlete with limited training time or high day-to-day variability in energy/availability</td></tr>
+      </table></div>
+      <p>A longer sequential approach that some climbing coaches use runs through the year in this order: work capacity, basic strength, maximum strength, power, power endurance, then performance. The idea is that each block builds on the one before instead of restarting progress every few weeks. It can work well for a committed athlete with a long run-in to a goal, but it comes from coaching experience rather than research. Treat it as one option next to the concurrent approach, not the correct way.</p>
       <div class="callout callout-teal">
+        <p class="callout-label">The Model Matters Less Than You Think</p>
+        <p>The 2026 American College of Sports Medicine position stand on resistance training pulled together a very large body of research reviews. For strength, the things that clearly help are heavier loads, multiple sets, at least two sessions a week and a full range of motion. There was little evidence that training to failure, set tempos or detailed periodisation models make a meaningful difference. Power is the exception where the details matter: moderate loads, fast intent and limited fatigue. For you as a coach, the message is that most sensible programmes work if they are hard enough and done consistently. Choose a model that suits the athlete's life, then put your energy into adherence and progression.</p>
+      </div>
+
+      <h3 class="subsection-title" id="s2-3">2.3 Sample 4-Week Intermediate Mesocycle (Concurrent)</h3>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Week</th><th>Climbing Sessions</th><th>Fingerboard</th><th>S&C</th><th>Intensity</th></tr>
+        <tr><td>Week 1 (Intro)</td><td>3 × 90 min (1 skills, 2 volume)</td><td>2 × repeaters @ 60% max</td><td>2 × antagonist + core</td><td>Moderate</td></tr>
+        <tr><td>Week 2 (Build)</td><td>3 × 90 min (1 skills, 2 volume)</td><td>2 × repeaters @ 65% max</td><td>2 × antagonist + core</td><td>Moderate-High</td></tr>
+        <tr><td>Week 3 (Peak)</td><td>4 × 90 min (1 quality, 3 volume)</td><td>2 × max hangs or 3 × repeaters</td><td>2 × antagonist + core</td><td>High</td></tr>
+        <tr><td>Week 4 (Deload)</td><td>2 × 60 min (easy, skill focus)</td><td>1 × repeaters @ 50% max</td><td>1 × light antagonist</td><td>Low</td></tr>
+      </table></div>
+      <div class="callout callout-terracotta">
         <p class="callout-label">The Most Common Intermediate Mistake</p>
         <p>Skipping the deload week. Athletes feel good at the end of week 3 and cannot see the point of an easy week. The adaptation from weeks 1–3 consolidates during the deload. Skipping it means the athlete starts the next block already in a mild state of fatigue — they grind through, never fully recovering, and wonder why they plateau. The deload is not optional.</p>
+      </div>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M4-4</p><p>Bar chart of weekly training load across a 3+1 mesocycle: three building weeks then a deload at about half the peak.</p></div>
+
+      <h3 class="subsection-title" id="s2-4">2.4 Maintenance and In-Season Training</h3>
+      <p>Strength takes a long time to build but can be held on much less training, as long as the intensity stays high. Research on maintaining strength suggests that cutting volume to roughly a third of what it was, and dropping to about one hard session a week, holds most of the gains for a good few months in younger athletes. Older athletes need a little more to hold on. This is useful in a performance season, on a climbing trip, or when work and life get busy. It changes the question from “how much can I fit in?” to “what's the least I need to keep what I've built?”</p>
+      <p>A simple in-season rule follows from this. If the athlete has been strength training through the pre-season, keep going at a maintenance dose, with as little fatigue as possible. If they haven't, the middle of the season isn't the time to start.</p>
+      <p>The same thinking applies across disciplines. A sport climber in a long route season will slowly lose strength and power if they only climb routes, so keep some bouldering in their week. A very strong boulderer often needs deliberate route mileage to learn to stop over-gripping.</p>
+
+      <h3 class="subsection-title" id="s2-5">2.5 Adjusting for the Athlete</h3>
+      <div class="callout callout-teal">
+        <p class="callout-label">Training Female Climbers</p>
+        <p>Controlled trials show that women gain strength and muscle at much the same relative rate as men. Men usually start with more muscle mass, so their gains look bigger in kilograms, but the percentage improvement is similar. Oestrogen isn't a barrier to strength, and it has protective effects on connective tissue. Programme women for strength using the same principles you would use for men. When female climbers are under-strength, the usual causes are expectations and the training environment, not physiology.</p>
+      </div>
+      <div class="callout callout-teal">
+        <p class="callout-label">Training Older Climbers</p>
+        <p>Older climbers commonly find they recover more slowly. Signs that recovery isn't keeping up include session quality dropping, no progress over about six weeks, and falling motivation or concentration. Options include stretching the training cycle to about 10 days instead of 7, adding deload weeks more often, using mobility work between hard days, spreading protein through the day, and protecting sleep. Strength training becomes more valuable with age, not less. It just needs more recovery around it.</p>
       </div>
     </div>
 
     <div class="section-block">
-      <h2 class="section-title">Section 3: Integrating Training Qualities</h2>
+      <h2 class="section-title" id="s3">Section 3: Integrating Training Qualities</h2>
 
-      <h3 class="subsection-title">3.1 Order of Training Within a Session</h3>
+      <h3 class="subsection-title" id="s3-1">3.1 Order of Training Within a Session</h3>
       <p>When combining qualities in one session, sequence matters for both effectiveness and injury risk:</p>
       <ol>
         <li><strong>Warm-up</strong> — 10–15 min easy movement, specific warm-up for planned training</li>
@@ -190,109 +237,235 @@
         <li><strong>Supplementary S&amp;C</strong> — antagonist work, core; end of session</li>
         <li><strong>Cool-down and mobility</strong> — 10 min easy movement, targeted stretching</li>
       </ol>
+      <p><strong>Warming up the fingers at the crag.</strong> Outdoors there is often no fingerboard, but you don't need one. The walk-in already counts as a general warm-up. At the base of the climb: open and close the hands and do tendon glides for a minute or two, then finger curls using a bag or crash pad. Next, load the fingers on a hold or edge in an open hand, half crimp and full crimp, 2–3 sets of 10 seconds each at about half effort, resting 10–20 seconds between sets. Finish with a few 5-second efforts at 80–100%. Then start on easy climbs.</p>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-5</p><p>The crag finger warm-up in order: hand opening and closing, tendon glides, finger curls with a bag, then open hand, half crimp and full crimp loading on a hold.</p></div>
+      <p><strong>Cooling the palms between efforts.</strong> Some coaches have athletes hold a cool can or bottle (around 15–20 °C, not ice cold) in their palms for 30–60 seconds between hard efforts. The palms are good at shedding heat, and the idea is that this delays fatigue and keeps attempts higher quality for longer. It's cheap and low risk, but the evidence is mixed and mostly from other sports, so treat it as an optional extra rather than a proven method.</p>
 
-      <h3 class="subsection-title">3.2 Weekly Training Balance</h3>
-      <div class="lesson-table-wrap">
-        <table class="lesson-table">
-          <tr><th>Training Quality</th><th>Frequency per Week</th><th>Notes</th></tr>
-          <tr><td>Climbing volume (easy–moderate)</td><td>2–4 sessions</td><td>The base — do not compress all sessions into consecutive days without recovery</td></tr>
-          <tr><td>Fingerboard (max strength)</td><td>1–2 sessions</td><td>48h minimum between fingerboard sessions; never on consecutive days</td></tr>
-          <tr><td>Fingerboard (endurance)</td><td>1–2 sessions</td><td>Can follow strength or climbing sessions if load is appropriate</td></tr>
-          <tr><td>Antagonist strength</td><td>2–3 sessions</td><td>Can pair with any climbing session; push-ups, shoulder ER, finger extension</td></tr>
-          <tr><td>Core</td><td>2–3 sessions</td><td>Integrate into sessions or add as brief add-on after climbing</td></tr>
-          <tr><td>Rest/Recovery</td><td>At least 2 full rest days</td><td>Non-negotiable — adaptation happens during rest</td></tr>
-        </table>
-      </div>
+      <h3 class="subsection-title" id="s3-2">3.2 Weekly Training Balance</h3>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Training Quality</th><th>Frequency per Week</th><th>Notes</th></tr>
+        <tr><td>Climbing volume (easy–moderate)</td><td>2–4 sessions</td><td>The base — do not compress all sessions into consecutive days without recovery</td></tr>
+        <tr><td>Fingerboard (max strength)</td><td>1–2 sessions</td><td>48h minimum between fingerboard sessions; never on consecutive days</td></tr>
+        <tr><td>Fingerboard (endurance)</td><td>1–2 sessions</td><td>Can follow strength or climbing sessions if load is appropriate</td></tr>
+        <tr><td>Antagonist strength</td><td>2–3 sessions</td><td>Can pair with any climbing session; push-ups, shoulder ER, finger extension</td></tr>
+        <tr><td>Core</td><td>2–3 sessions</td><td>Integrate into sessions or add as brief add-on after climbing</td></tr>
+        <tr><td>Rest/Recovery</td><td>At least 2 full rest days</td><td>Non-negotiable — adaptation happens during rest</td></tr>
+      </table></div>
+      <p>The table shows what can fit in a week, not what every athlete should do every week. A programme that does a little of everything makes small gains in many areas, but often none of them gets enough intensity or frequency to change much. Use the assessment to pick one or two priorities per block and give them most of the effort. Everything else is kept ticking over.</p>
+      <p><strong>Soreness and rest.</strong> Muscle soreness after a hard session (DOMS) is mostly local to the muscles that were worked. That is why splitting sessions works: an athlete can do lower-body strength work, or climb, while still sore from an upper-body session, as long as total intensity and recovery are respected. Light exercise can ease soreness while you are moving, but it doesn't really speed up recovery. Rest between sets also matters less than many people think. When total volume is the same, shorter and longer rests give similar strength and size gains, so choose rest periods that fit the time available and keep the quality of each set high.</p>
+
+      <h3 class="subsection-title" id="s3-3">3.3 From Strength to Climbing: Build Force, Then Express It</h3>
+      <p>Getting stronger on the fingerboard or in the gym doesn't automatically make an athlete climb better. Every climbing move starts from a standstill, so the foundation is slow, heavy force: heavy pulls, slow strength work, and isometric holds at the angles where the athlete fails. Maximum strength on its own doesn't teach speed or coordination, though. The next layer is producing that force faster (contact strength, deadpoints) and then in the exact positions where the athlete tends to fall off.</p>
+      <p>Skip the foundation and speed work only exposes weakness sooner. Stop at the foundation and the athlete plateaus, with training numbers going up while their climbing stays the same.</p>
+      <div class="media-ph"><p class="media-ph-label">Image to add · M4-6</p><p>Simple diagram of the three layers: slow heavy force at the base, then producing force faster, then producing it in climbing positions at the top.</p></div>
+      <p>A good example is building towards a one-arm pull-up. First comes the base: max hangs, general upper-body strength, and shoulder rotation and rowing work for the lats and shoulder blades. Then the work moves closer to the skill: assisted one-arm pulls to refine the pattern, and dynamic work for explosive coordination. The same sequence applies to any strength goal. After a strength block, always plan time on the wall to put the new strength to use on relevant moves.</p>
+
+      <h3 class="subsection-title" id="s3-4">3.4 Endurance Is Grip-Specific</h3>
+      <p>Climbers fail on crimps and on open-hand holds in different ways. Crimping relies more on active muscle work and tends to fail quickly as fatigue builds in the forearm. Open-hand gripping leans more on the passive tension of the tendons and tends to fail more gradually. Endurance training should include both: tolerating the pump in crimp positions, and accumulating time in open-hand positions. An athlete who only does endurance work on jugs and open holds may still fall off crimpy routes for reasons their training never touched.</p>
+
+      <h3 class="subsection-title" id="s3-5">3.5 Pushing, Body Tension and the Rest of the Body</h3>
+      <p>Most climbers train pulling and neglect pushing. Pushing isn't only “antagonist” work for shoulder health; it shows up on the wall in mantles, presses and extended gastons. Dips (for mantles and presses), an incline fly on a bench (for compression) and overhead pressing are all useful. Many climbers are surprisingly weak overhead, especially those with tight lats and a stiff upper back.</p>
+      <p>Body tension is what lets an athlete press out of moves, extend from low feet and stop their feet cutting loose. The qualities behind it differ by terrain:</p>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Terrain</th><th>What body tension relies on</th><th>Example exercises</th></tr>
+        <tr><td>Slab and vertical</td><td>Hip and lower-back flexibility, side and lower-back trunk strength, leg strength</td><td>Pistol squats, straight-leg (Romanian) deadlifts, Cossack squats, calf raises</td></tr>
+        <tr><td>Steep ground</td><td>Shoulder stability, the front of the trunk, the back chain</td><td>Ring or suspension trainer work, hanging leg raises and levers, glute bridges, square-on single-foot wall drills</td></tr>
+      </table></div>
+      <p>For trunk training generally, keep it simple. If the athlete already climbs and strength trains, pick the 2–3 trunk qualities they are actually missing, load them progressively, and move on. Endless core circuits rarely add much.</p>
     </div>
 
     <div class="section-block">
-      <h2 class="section-title">Section 4: Climbing Drills &amp; Workouts Library</h2>
+      <h2 class="section-title" id="s4">Section 4: Climbing Drills &amp; Workouts Library</h2>
       <p>The following drills and workouts are categorised by what they develop. Use this as a reference when designing sessions — select the tool that matches your training target, not the one you are most familiar with.</p>
+      <p>To find a drill quickly during a session, use the <a href="../drill-finder.html" target="_blank" rel="noopener">Coach Drill Finder</a>. Pick lead or bouldering, then the workout or skill you want to train, and it lists the matching drills with sets and reps, how to do each one, coaching cues and progressions. It works on a phone, so you can use it at the wall.</p>
 
       <h3 class="subsection-title">Footwork &amp; Precision</h3>
-
       <div class="drill-card">
         <h4>Silent Feet</h4>
-        <div class="drill-meta">Develops → Foot precision, proprioception, weight placement</div>
+        <p class="drill-meta">Develops → Foot precision, proprioception, weight placement</p>
         <p>Climb any route or problem with the rule that your feet must be completely silent — no scraping, no adjusting, no sound on contact. Requires precise placement and genuine weight transfer before the foot lands. Can be applied to any climb at any grade. Best done on routes 3-4 grades below maximum.</p>
       </div>
-
       <div class="drill-card">
         <h4>Spot-Stepping</h4>
-        <div class="drill-meta">Develops → Visual targeting, deliberate foot placement, reducing foot drift</div>
+        <p class="drill-meta">Develops → Visual targeting, deliberate foot placement, reducing foot drift</p>
         <p>Before placing each foot, pick an exact spot on the hold — a specific rubber mark, a texture point — and aim for that precise spot with your shoe tip. Hold the placement for 2 seconds before moving. Slows movement down significantly, which is the point. Exaggerated precision at slow speed transfers to better placement at full speed.</p>
       </div>
-
       <div class="drill-card">
         <h4>No-Hands Traverses</h4>
-        <div class="drill-meta">Develops → Lower body strength, balance, weight over feet confidence</div>
+        <p class="drill-meta">Develops → Lower body strength, balance, weight over feet confidence</p>
         <p>Traverse a low section of wall using only feet and balance — no hands on holds (use wall surface for balance only if needed). Grade this by wall angle and foothold size. Builds both physical capability (calf, ankle stability, hip strength) and psychological comfort with weight over feet.</p>
       </div>
+      <div class="drill-card">
+        <h4>Wall-Facing Pistol Squats</h4>
+        <p class="drill-meta">Develops → Single-leg balance and control for slab stand-ups</p>
+        <p>A single-leg squat standing facing the wall, close enough that the athlete can't lean back to cheat. For climbers whose legs are strong in the gym but feel weak standing up on slab. It's a balance and control drill, not a replacement for heavy leg strength work.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-7</p><p>A single-leg squat facing the wall, close enough that the athlete can't lean back.</p></div>
 
       <h3 class="subsection-title">Movement Pattern Development</h3>
-
       <div class="drill-card">
         <h4>Hip-Turn Exaggeration Drill</h4>
-        <div class="drill-meta">Develops → Hip rotation range, body position on steep terrain, reach extension</div>
+        <p class="drill-meta">Develops → Hip rotation range, body position on steep terrain, reach extension</p>
         <p>On a slab or vertical wall, every move requires an exaggerated hip turn — turn the hip at least twice as far as feels natural. The climber should feel their hip almost touching the wall on every reach. This breaks the pattern of square-on climbing and trains the nervous system to include rotation as a default movement component.</p>
       </div>
-
       <div class="drill-card">
         <h4>Drop-Knee Traverse</h4>
-        <div class="drill-meta">Develops → Drop-knee mechanics, hip external rotation, reach extension on overhangs</div>
-        <p>Traverse an overhang or steep wall using drop-knee on every move — no step without a drop-knee. Exaggerates the technique beyond normal use but ingrains the movement pattern and builds the hip external rotation range required to execute it well. Combine with cuing: 'back knee to wall' to get the full position.</p>
+        <p class="drill-meta">Develops → Drop-knee mechanics, hip external rotation, reach extension on overhangs</p>
+        <p>Traverse an overhang or steep wall using drop-knee on every move — no step without a drop-knee. Exaggerates the technique beyond normal use but ingrains the movement pattern and builds the hip external rotation range required to execute it well. Combine with cuing: ‘back knee to wall’ to get the full position.</p>
       </div>
-
       <div class="drill-card">
         <h4>Flagging Drill</h4>
-        <div class="drill-meta">Develops → Balance, counter-rotation, reducing barn-door tendency</div>
+        <p class="drill-meta">Develops → Balance, counter-rotation, reducing barn-door tendency</p>
         <p>On a problem with barn-door potential (single foot on, body wants to swing out), practise flagging the free leg deliberately before the problem dictates it. Flag inside, flag outside, flag in front — three different solutions to the same problem. This builds an instinct for proactive balance rather than reactive rescue.</p>
       </div>
+      <div class="drill-card">
+        <h4>Hover Drill</h4>
+        <p class="drill-meta">Develops → Lock-off strength and control, deliberate reaching</p>
+        <p>On an easy climb, pause with the hand hovering just above each hold for 3–5 seconds before grabbing it. It turns ordinary mileage into lock-off practice. Aim for 8–12 moves with each hand leading, 2–3 sets. Progress with harder routes, longer hovers or steeper walls, up to a 45° board. Off the wall, pair it with static pull-up holds at the top and with elbows at 90°.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-8</p><p>A climber hovering the hand over each hold for 3–5 seconds before grabbing it, on an easy vertical route.</p></div>
+      <div class="drill-card">
+        <h4>Doubles Drill</h4>
+        <p class="drill-meta">Develops → Deadpoint timing, smooth catches, whole-body coordination</p>
+        <p>Move both hands together to the next pair of holds, aiming for a smooth, quiet catch. Poor execution shows straight away as a hard landing or the feet flying off. 10–20 attempts, once or twice a week.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-9</p><p>Both hands moving together to the next pair of holds with a smooth, quiet catch, then a poor attempt where the feet fly off.</p></div>
 
       <h3 class="subsection-title">Endurance</h3>
-
+      <p><strong>Choosing an endurance method.</strong> Every endurance format has a trade-off, so pick the one that fits the athlete's goal, their wall and their time:</p>
+      <div class="lesson-table-wrap"><table class="lesson-table">
+        <tr><th>Format</th><th>Strengths</th><th>Watch out for</th></tr>
+        <tr><td>Long, easy continuous climbing (ARC, or 10 min on / 10 min off)</td><td>Best for building forearm blood supply, which responds to total time spent climbing</td><td>Takes a lot of time, and athletes easily drift into climbing too hard</td></tr>
+        <tr><td>Short intervals (1 min on / 1 min off)</td><td>Time-efficient and fits into most of the season</td><td>On their own they don't give much total climbing time</td></tr>
+        <tr><td>Longer intervals with rests built in on the wall</td><td>Teaches pacing and recovering while pumped</td><td>Needs a wall with lots of holds; too hard for climbers with low endurance</td></tr>
+        <tr><td>Easy bouldering circuits</td><td>Fun and can be done anywhere</td><td>A fairly small aerobic stimulus if it's the only endurance work</td></tr>
+      </table></div>
       <div class="drill-card">
         <h4>ARC Climbing (Aerobic Restoration and Capillarisation)</h4>
-        <div class="drill-meta">Develops → Aerobic base, forearm blood flow, recovery capacity between hard efforts</div>
+        <p class="drill-meta">Develops → Aerobic base, forearm blood flow, recovery capacity between hard efforts</p>
         <p>Continuous climbing at 40–50% effort for 20–30 minutes without stopping. Grade should be easy enough to maintain a conversation. If the forearms are pumping, the grade is too high. This is not about challenge — it is about sustained blood flow and capillary adaptation. Done consistently (2× per week), it dramatically improves an athlete's ability to recover on the wall mid-route.</p>
       </div>
-
+      <div class="drill-card">
+        <h4>1 On, 1 Off</h4>
+        <p class="drill-meta">Develops → Aerobic endurance in a time-efficient format</p>
+        <p>A moderate route or circuit about two grades below the athlete's onsight level. Climb for 1 minute, rest 1 minute, 10 times. The first few reps shouldn't feel pumpy, but the last ones should be hard to finish. On a rope, keep a normal climbing speed and stop at 1 minute even if you're not at the top.</p>
+      </div>
+      <div class="drill-card">
+        <h4>Easy-to-Hard Link-Ups</h4>
+        <p class="drill-meta">Develops → Recovering on the wall, climbing well when already tired</p>
+        <p>A 30-move route or circuit: the first 15 moves well below onsight grade, then straight onto a harder line at about onsight grade for 15 more. 4 reps with as little rest as possible, 3 sets, 10 minutes between sets. The athlete should use the easy half to shake out and recover.</p>
+      </div>
+      <div class="drill-card">
+        <h4>Closed-Hand Wall Crawls</h4>
+        <p class="drill-meta">Develops → Crimp endurance, tolerance of pump in a crimp position</p>
+        <p>On a board, move continuously using only crimp grips (no open-hand holds) for sustained sets. 3–4 sets per session. A simple way to target the crimp side of grip-specific endurance from section 3.4.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-10</p><p>Continuous movement on a board using only crimp grips.</p></div>
       <div class="drill-card">
         <h4>4×4s</h4>
-        <div class="drill-meta">Develops → Local muscular endurance, power-endurance, tolerance of pump</div>
+        <p class="drill-meta">Develops → Local muscular endurance, power-endurance, tolerance of pump</p>
         <p>4 boulder problems in sequence, as fast as possible (or with minimal rest), repeated 4 times with 4 minutes rest between sets. Problems at 50–70% of max grade. The goal is to maintain quality movement while accumulating significant fatigue. This is high-intensity endurance work — save it for athletes with a solid aerobic base and no current finger issues.</p>
       </div>
-
+      <div class="drill-card">
+        <h4>Boulder Triples</h4>
+        <p class="drill-meta">Develops → Short power endurance</p>
+        <p>Three 6–8 move problems at about the athlete's flash grade. Climb one, rest 60 seconds, repeat it twice more (3 reps), then rest 3 minutes. 6 sets, 2 on each problem. Failing on the third rep of later sets is fine; falling off early means the problems are too hard. The athlete should feel powered out rather than pumped.</p>
+      </div>
+      <div class="drill-card">
+        <h4>20 in 20</h4>
+        <p class="drill-meta">Develops → Power endurance and repeatability on moderate boulders</p>
+        <p>20 varied moderate problems in 20 minutes: roughly 20–30 seconds of climbing, then rest for the remainder of each minute. Choose problems so at least three-quarters go first try.</p>
+      </div>
       <div class="drill-card">
         <h4>System Wall Volume Blocks</h4>
-        <div class="drill-meta">Develops → Movement automatisation, climbing-specific endurance, volume tolerance</div>
+        <p class="drill-meta">Develops → Movement automatisation, climbing-specific endurance, volume tolerance</p>
         <p>On a system/symmetry board, perform 20–30 moves per set at moderate intensity (60–70% effort), with 2:1 rest:work ratio. The fixed hold positions allow volume to be accumulated without the cognitive load of route-reading — useful for athletes whose movement quality degrades at the end of longer training sessions.</p>
       </div>
 
       <h3 class="subsection-title">Strength &amp; Power</h3>
-
+      <p><strong>Campus board or fingerboard?</strong> They are not interchangeable. Campus boarding mainly develops rate of force development and power; the fingerboard mainly develops maximum finger strength. Most of the research on campus training was done with advanced and elite climbers, and fast-recruitment drills (rapid hold-to-hold “recycles”, campus reaches, double clutches) are really advanced tools, ideally done under a coach's eye. As a guideline: no campus work for climbers with less than about two years of climbing, and low volumes for intermediates (around 5–10 efforts per session). Most intermediate climbers will gain more from extra climbing time first.</p>
       <div class="drill-card">
         <h4>Max Hangs</h4>
-        <div class="drill-meta">Develops → Maximum finger strength, neural recruitment, rate of force development</div>
+        <p class="drill-meta">Develops → Maximum finger strength, neural recruitment, rate of force development</p>
         <p>10-second maximum-effort hang on a 20mm edge (half-crimp), with added load if body weight alone is insufficient for a true maximum effort. 3–5 sets per session, 3–5 minutes rest between sets. This is the most direct stimulus for increasing maximum finger force production. Requires thorough warm-up and meticulous load management — do not introduce to an athlete with any current finger symptoms.</p>
+        <p>A good intention cue helps here: ask the athlete to actively pull into the edge, as if curling the hold towards them, rather than just hanging on. This turns the hang into an active effort rather than passive support.</p>
       </div>
-
+      <div class="drill-card">
+        <h4>One-Arm Max Hangs</h4>
+        <p class="drill-meta">Develops → Maximum finger strength per hand, left-right balance</p>
+        <p>Only after a one-arm finger strength test and a full warm-up, and only for athletes with a solid two-arm base and no finger symptoms. Use the same 20 mm edge as the test. 10 seconds per hand at about 85% of the 5-second test score, 30 seconds between hands, 6 sets, 90 seconds between sets.</p>
+      </div>
       <div class="drill-card">
         <h4>Limit Bouldering</h4>
-        <div class="drill-meta">Develops → Power, maximal recruitment, movement complexity under high load</div>
-        <p>Climbing at or very near maximum boulder grade — problems the athlete can barely do, or cannot yet do. Low volume (5–10 quality attempts per session), long rest (3–5 minutes), focused execution. The goal is maximum recruitment and skill development at the edge of capability, not volume or pump. This is different from hard bouldering for fitness — it is strength and skill training.</p>
+        <p class="drill-meta">Develops → Power, maximal recruitment, movement complexity under high load</p>
+        <p>Climbing at or very near maximum boulder grade — problems the athlete can barely do, or cannot yet do. Pick a boulder they are unlikely to finish in one session and work the hardest moves and short links. Keep each effort short, about 1–3 hard moves or roughly 5–10 seconds of climbing; a six- to ten-move board problem trains power endurance more than maximum power. Low volume (5–10 quality attempts per session), long rest (3–5 minutes), focused execution, and stop when quality or power drops. The goal is maximum recruitment and skill development at the edge of capability, not volume or pump. This is different from hard bouldering for fitness — it is strength and skill training. It's intense, so about one session a week is enough.</p>
       </div>
-
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-11</p><p>A short limit effort on a board: 2–3 hard moves, then the long rest between attempts.</p></div>
       <div class="drill-card">
         <h4>Deadhangs / Repeaters</h4>
-        <div class="drill-meta">Develops → Finger strength (max hangs) OR force-endurance (repeaters)</div>
-        <p><strong>Max hang:</strong> Single 10s hang, maximal load, full rest between sets. <strong>Repeaters:</strong> 7s on / 3s off × 6 reps = 1 set, at 60–65% of max hang load. These two variations of the same equipment produce very different adaptations — maximum strength vs. endurance. Choose based on the athlete's limiter profile from assessment.</p>
+        <p class="drill-meta">Develops → Finger strength (max hangs) OR force-endurance (repeaters)</p>
+        <p>Max hang: Single 10s hang, maximal load, full rest between sets. Repeaters: 7s on / 3s off × 6 reps = 1 set, at 60–65% of max hang load. These two variations of the same equipment produce very different adaptations — maximum strength vs. endurance. Choose based on the athlete's limiter profile from assessment.</p>
       </div>
-
+      <div class="drill-card">
+        <h4>Pinch Holds</h4>
+        <p class="drill-meta">Develops → Pinch and thumb strength</p>
+        <p>Test pinch strength first, with the same block and set-up each time, so training loads come from a real number. Train when fresh, mostly with static holds, building to a total of 30–120 seconds of time under tension across the session. Support it with wrist extensor, wrist flexor and thumb strength work.</p>
+      </div>
+      <div class="drill-card">
+        <h4>Finger Curls</h4>
+        <p class="drill-meta">Develops → Finger flexor strength through range; also a good warm-up</p>
+        <p>With a bar or dumbbell, let the weight roll down towards the fingertips, then actively close the hand. Warm-up: 3–5 sets of 10 at an easy to moderate effort. Strength: 3–5 sets of 3–5 at a hard effort, focusing on squeezing the hand fully closed.</p>
+      </div>
       <div class="drill-card">
         <h4>Weighted Pull-Ups</h4>
-        <div class="drill-meta">Develops → Pulling strength, pulling power, back and bicep hypertrophy</div>
+        <p class="drill-meta">Develops → Pulling strength, pulling power, back and bicep hypertrophy</p>
         <p>Pull-ups with added load (weight belt, vest, or dumbbell between legs). 3–5 sets of 3–6 reps at 80–90% of 1RM, with 3–4 minutes rest. Distinct from pull-up endurance work (bodyweight, high reps). The added load forces maximum recruitment and produces significant strength adaptation. Essential for athletes whose pull-to-bodyweight ratio is limiting their climbing.</p>
+      </div>
+      <p><strong>Improving the pull-up link by link.</strong> A pull-up is a chain of muscles, and the weakest link limits it. Find where in the range the athlete fails and train that link:</p>
+      <ul>
+        <li>Bottom of the pull: the shoulder blade muscles have to go from fully relaxed to fully engaged. Shrugs, low rows, Y-T-W raises lying face down</li>
+        <li>Around 90° at the elbow: the elbow flexors work hardest. Biceps and hammer curls, slow lowering through the middle range</li>
+        <li>Throughout: the lats are the main engine. Wide-grip pull-ups, pullovers, cable pulls</li>
+      </ul>
+      <div class="drill-card">
+        <h4>Power Pull-Ups</h4>
+        <p class="drill-meta">Develops → Pulling speed and power, the fast end of the force-velocity curve</p>
+        <p>Start each rep from straight arms with the shoulders engaged and pull as fast as possible. 5 sets of 3, 3 minutes' rest, at body weight or assisted. Only add weight once the athlete reaches chest-to-bar on every rep, and stop the set as soon as speed drops. Do these fresh.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-12</p><p>Fast pull-ups from straight arms, stopping the set when the speed drops.</p></div>
+      <div class="drill-card">
+        <h4>Training for Dynos</h4>
+        <p class="drill-meta">Develops → Hip drive, explosive pulling, controlling the swing</p>
+        <p>Train the legs as well as the arms. Box jumps, squat jumps and kettlebell swings build the hip drive that takes stress off the upper body. For the upper body, use power pull-ups and a swing-control drill: on a slightly overhanging wall with big holds, the athlete cuts their feet loose on purpose and practises controlling the swing.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-13</p><p>Box jumps and kettlebell swings, then the swing-control drill: cutting feet on purpose on a slightly overhanging wall and controlling the swing.</p></div>
+
+      <h3 class="subsection-title">Supplementary Strength</h3>
+      <div class="drill-card">
+        <h4>Push Strength Trio</h4>
+        <p class="drill-meta">Develops → Pushing strength for mantles, presses and compression</p>
+        <p>Dips, incline fly and overhead press (see section 3.5). Use normal strength-training doses, for example 3 sets of 6–10, progressing load over the block.</p>
+      </div>
+      <div class="drill-card">
+        <h4>Wrist Strength Through Range</h4>
+        <p class="drill-meta">Develops → Wrist robustness in side pulls, underclings and gastons</p>
+        <p>On the wall, include side pulls, underclings and gastons at moderate grades. Off the wall, add wrist roller work or light wrist curls and extensions through the full range (see section 1.3).</p>
+      </div>
+      <div class="drill-card">
+        <h4>Shoulder Accessory Work</h4>
+        <p class="drill-meta">Develops → Shoulder capacity and control</p>
+        <p>Vary body position, move fast on the lifting phase, use 10–15+ reps and add 5–10 second holds. For these small muscles, building capacity matters more than chasing peak load.</p>
+      </div>
+      <div class="drill-card">
+        <h4>Jackknife Extensions</h4>
+        <p class="drill-meta">Develops → Core strength and full-body tension</p>
+        <p>From a jackknife position, extend backwards so the feet reach away from the hands and the arms finish overhead, keeping the back straight throughout. 4 sets of 5, 2 minutes' rest. Add a weighted vest to progress.</p>
+      </div>
+      <div class="media-ph media-ph-video"><p class="media-ph-label">Video to add · M4-14</p><p>Jackknife to full extension with the arms finishing overhead and the back straight.</p></div>
+      <div class="drill-card">
+        <h4>Hamstrings for Heel Hooks</h4>
+        <p class="drill-meta">Develops → Heel-hook strength</p>
+        <p>Optional for athletes who lose heel hooks. Include knee-bending hamstring exercises (such as Nordic curls or slider curls) as well as hip-hinge exercises, since heel hooking relies on the hamstrings bending the knee and pulling the hips in.</p>
       </div>
     </div>
 
@@ -302,10 +475,13 @@
       <h3>Key Takeaways</h3>
       <ul class="takeaway-list">
         <li>Load management is the most important injury prevention tool. Spikes above chronic load cause most climbing injuries — not chronic high load.</li>
-        <li>Fingers adapt more slowly than muscles. Never increase finger load faster than the connective tissue can adapt, regardless of how the muscles feel.</li>
-        <li>Most intermediate climbers benefit from concurrent training — multiple qualities per week — rather than strict sequential blocks.</li>
+        <li>Fingers adapt more slowly than muscles. Never increase finger load faster than the connective tissue can adapt, regardless of how the muscles feel. Track the type of session and the volume, not just how hard it felt.</li>
+        <li>Training is not testing. Most finger sessions should finish with something left in reserve.</li>
+        <li>Most intermediate climbers benefit from concurrent training — multiple qualities per week — rather than strict sequential blocks. The model matters less than consistency and progression.</li>
         <li>The deload week is not optional. Adaptations consolidate during recovery, not during loading.</li>
-        <li>Programme drills and workouts based on the athlete's limiter, not on what you enjoy coaching or what is most popular.</li>
+        <li>Strength can be maintained on about a third of the volume, if intensity stays high.</li>
+        <li>Build force first, then train the athlete to express it faster and in the positions they need on the wall.</li>
+        <li>Programme drills and workouts based on the athlete's limiter, not on what you enjoy coaching or what is most popular. Pick one or two priorities per block.</li>
         <li>Sequence training within a session: skill first, strength second, endurance third, supplementary last.</li>
       </ul>
       <div class="looking-ahead">
@@ -320,6 +496,10 @@
           <tr><td>Deload</td><td>A planned reduction in training volume (not intensity) to allow accumulated fatigue to dissipate and adaptation to consolidate</td></tr>
           <tr><td>Concurrent Training</td><td>Training multiple physical qualities within the same training block or week</td></tr>
           <tr><td>Block Periodisation</td><td>Sequential training blocks each focused on a single quality; suited to advanced athletes with clear limiters</td></tr>
+          <tr><td>Maintenance Dose</td><td>The smallest amount of training that holds on to existing strength, usually low volume at high intensity</td></tr>
+          <tr><td>Force-Velocity Curve</td><td>The trade-off between how much force a muscle can produce and how fast it can contract; heavy, slow strength at one end and fast power at the other</td></tr>
+          <tr><td>Power Endurance</td><td>The ability to repeat powerful moves over a short sequence, such as a 6–10 move boulder</td></tr>
+          <tr><td>DOMS</td><td>Delayed-onset muscle soreness — the stiffness and soreness felt a day or two after unaccustomed or hard training</td></tr>
           <tr><td>ARC</td><td>Aerobic Restoration and Capillarisation — low-intensity continuous climbing to build aerobic base</td></tr>
           <tr><td>4×4s</td><td>Four boulder problems in sequence, repeated four times; a classic climbing endurance training format</td></tr>
           <tr><td>Limit Bouldering</td><td>Climbing at or near maximum grade for maximum neural recruitment; strength and skill training, not fitness</td></tr>
