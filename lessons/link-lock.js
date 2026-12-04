@@ -7,7 +7,7 @@
    Still working: jumps within the same page (#...), opening the
    module's own diagrams (Assets/Images/...), the Advanced Climbing
    Assessment form, the example report slideshow's arrows (Module 2,
-   4.1), links back to the
+   4.1), the Coach Drill Finder (Module 4), links back to the
    dashboard, and the dashboard's open module cards. This file is also
    loaded by dashboard.html, so its other links are off too.
 
@@ -28,6 +28,7 @@ var LINKS_LOCKED = true;
     return (href.charAt(0) === '#' && href.length > 1) || href.indexOf('Assets/Images/') !== -1 ||
       href.indexOf('corelearning.co.za/resources/advanced-climbing-assessment') !== -1 ||  // the assessment form
       href.indexOf('instagram.com/p/') !== -1 ||  // source posts cited in the lesson text
+      /(^|\/)drill-finder\.html$/.test(href) ||  // the Coach Drill Finder (linked from Module 4, Section 4)
       /(^|\/)dashboard\.html$/.test(href) ||      // back to the dashboard
       /^lessons\/module-0\d\.html$/.test(href);  // dashboard cards the dashboard itself opens (EDITOR_OPEN_MODULES)
   }
