@@ -76,6 +76,9 @@
   table.glossary-table tr:nth-child(even) td { background: rgba(255,255,255,0.04); }
   table.glossary-table td:first-child { font-weight: 700; color: var(--terracotta); white-space: nowrap; width: 180px; }
   table.glossary-table td:last-child { color: rgba(255,255,255,0.82); }
+  .summary-block p.key-reading-intro { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+  ul.key-reading { font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.82); padding-left: 18px; }
+  ul.key-reading li { margin-bottom: 6px; }
   .quiz-footer { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
   .quiz-footer p { font-size: 13.5px; color: var(--ink-mute); margin: 0 0 16px; }
   .quiz-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 28px; border-radius: 999px; background: var(--terracotta); color: var(--white); font-size: 14.5px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(217,118,74,0.3); }
@@ -248,7 +251,7 @@
 
     <div class="why-box">
       <p class="label">Why It Matters</p>
-      <p>Assessment turns opinion into evidence. Without a systematic testing battery you are coaching based on what you think is true about an athlete. With one, you are coaching based on what you can measure, track, and prove. Data-driven coaching also gives athletes something concrete — numbers that move over time, evidence that the work is working. That is enormously motivating, and it builds trust in your programme.</p>
+      <p>Assessment turns opinion into evidence. Without a systematic testing battery you are coaching based on what you think is true about an athlete. With one, you are coaching based on what you can measure and track, and you have evidence to back up your decisions. Data-driven coaching also gives athletes something concrete — numbers that move over time, evidence that the work is working. That is enormously motivating, and it builds trust in your programme.</p>
     </div>
 
     <h2 class="section-title">Learning Objectives</h2>
@@ -292,6 +295,11 @@
       <p>This section works through the <a href="https://corelearning.co.za/resources/advanced-climbing-assessment.html" target="_blank" rel="noopener"><strong>Advanced Climbing Assessment</strong></a>, the free testing form introduced in the Core Learning Climbing Coaches Fundamentals course, and uses it as the testing battery for this course. The form runs in any browser and takes you through eight steps: Profile, Physical Characteristics, Strength, Core, Fingers, Grip/Arm, Movement Quality and Review.</p>
       <p>Each subsection below follows one step of the form. It explains what each test measures, why it matters for climbing and how to run it the same way every time. Under many of the tests you will also find alternatives and additions: other versions of the test, or extra measures that are not on the form but are worth adding for some athletes. The form does not include on-the-wall endurance tests, so these are covered at the end, in 2.7.</p>
       <p>A few practical points apply to every step. You can complete as many or as few sections as you like in one session and return to the rest later. Results are saved against the athlete's name, so spell it the same way every time. Each test has an “Any alterations?” box: use it to record anything that differs from the written protocol, such as a different edge, a bar instead of a slot, a changed tempo or a missed rest period. Used at every re-test, the form keeps all of an athlete's results in one place, which makes progress easy to track over time.</p>
+      <div class="callout callout-terracotta">
+        <p class="callout-label">Under-18s and Growing Athletes</p>
+        <p>One rule covers the whole battery: for athletes under 18, use the bodyweight finger tests in 2.4 instead of the loaded ones, and only include Campus Reach Distance (2.5) if the athlete has passed the campus readiness checks from the Fundamentals course.</p>
+        <p>Treat 18 as a rough guide rather than a hard cut-off. A late-maturing athlete may still be growing after their 18th birthday, so growth status matters more than age. If an older athlete is clearly still growing, use the under-18 options for them too.</p>
+      </div>
 
       <h3 class="subsection-title" id="s2-1">2.1 Physical Characteristics</h3>
       <p>Physical characteristics give context to every other result. They don't drive programme decisions on their own, but they help you interpret performance relative to an athlete's size and shape. Step 2 of the form records four measures, and hand span is a useful fifth to add.</p>
@@ -299,14 +307,19 @@
         <table class="lesson-table manual-zebra">
           <tr><th>Measure</th><th>How to measure</th><th>Why it matters</th></tr>
           <tr class="alt"><td>Height</td><td>Standing, no shoes</td><td>Context for reach and ape index</td></tr>
-          <tr><td>Weight</td><td>Digital scale, in the morning, fasted. The form calculates BMI from height and weight.</td><td>Used to express strength relative to body weight, for example in the finger tests (2.4), and to programme lifts</td></tr>
-          <tr class="alt arm-row"><td>Arm reach (wingspan)</td><td>Fingertip to fingertip, arms spread horizontally</td><td rowspan="2">Ape index = wingspan minus height. A positive ape index is a biomechanical advantage on many types of climbing movement.</td></tr>
+          <tr><td>Weight</td><td>Digital scale, under the same conditions each time (similar time of day, light clothing, no shoes). If possible, weigh the athlete at every testing session: body weight can change by 1 to 2 kg over a day, and every result expressed relative to body weight is worked out from it. The form calculates BMI from height and weight.</td><td>Used to express strength relative to body weight, for example in the finger tests (2.4), and to programme lifts</td></tr>
+          <tr class="alt arm-row"><td>Arm reach (wingspan)</td><td>Fingertip to fingertip, arms spread horizontally</td><td rowspan="2">Ape index = wingspan minus height. A positive ape index may be an advantage on some moves, but research suggests body dimensions explain very little of the difference in climbing performance between climbers.</td></tr>
           <tr class="alt thumb-row"><td colspan="2"><a class="cell-thumb span-thumb" href="../Assets/Images/module-02/wingspan-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/wingspan-test.jpg" width="1000" height="394" loading="lazy" alt="Measuring arm reach (wingspan): fingertip to fingertip with the arms spread horizontally"></a></td></tr>
           <tr><td class="has-thumb centre-thumb">Max vertical reach<a class="cell-thumb" href="../Assets/Images/module-02/vertical-reach-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/vertical-reach-test.jpg" width="500" height="920" loading="lazy" alt="Measuring maximum vertical reach: standing, fingertips reaching straight up"></a></td><td>Standing, from the ground to the fingertips reaching straight up</td><td>Combines height, arm length and overhead shoulder range into one number that reflects how far up the wall the athlete can reach from a given foothold. It is also the baseline for the Standing Jump (2.2).</td></tr>
           <tr class="alt"><td class="has-thumb centre-thumb">Hand span (addition, not on the form)<a class="cell-thumb" href="../Assets/Images/module-02/hand-span-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/hand-span-test.jpg" width="1000" height="914" loading="lazy" alt="Measuring hand span from the tip of the thumb to the tip of the little finger, hand spread"></a></td><td>Ruler, thumb to little finger, hand spread</td><td>Affects hand position on small holds</td></tr>
         </table>
       </div>
       <p>Ape index is not a separate entry on the form. Work it out from the height and arm reach results.</p>
+      <div class="callout callout-teal">
+        <p class="callout-label">Body Weight and RED-S</p>
+        <p>Climbing has a recognised problem with low energy availability and disordered eating, especially among young and female climbers, and many of the results in this battery are expressed relative to body weight. Weigh athletes privately, treat BMI as background information for you rather than something to discuss with the athlete, and never present losing weight as a way to improve a %BW score.</p>
+        <p>Go back to the section on Relative Energy Deficiency in Sport (RED-S) in the Fundamentals course (Module 3, Section 7) for the warning signs to look out for, and use the <a href="https://corelearning.co.za/resources/reds-questionnaire.html" target="_blank" rel="noopener">RED-S Screening Tool</a> if you have any concerns.</p>
+      </div>
 
       <h3 class="subsection-title" id="s2-2">2.2 Strength</h3>
       <p>Step 3 covers pulling strength, pushing strength and lower-body power.</p>
@@ -320,7 +333,7 @@
       <p>The grade benchmarks in 3.1 use rep counts, so choose Max Bar Pull-Ups if you want to compare an athlete against that table.</p>
       <p class="alt-label">Alternatives and additions</p>
       <ul>
-        <li><strong>Controlled tempo:</strong> for more consistent rep counts, use a 2-1-2 tempo (2 seconds up, 1 second hold at the top, 2 seconds down). The form does not set a tempo, so note it in the alterations box and keep it the same at every re-test.</li>
+        <li><strong>Controlled tempo:</strong> for more consistent rep counts, use a 2-1-2 tempo (2 seconds up, 1 second hold at the top, 2 seconds down). The form does not set a tempo, so note it in the alterations box and keep it the same at every re-test. The grade benchmarks in 3.1 assume strict reps as on the form, with no set tempo, so a tempo count will read lower than the table.</li>
         <li><strong>1RM weighted pull-up:</strong> find the maximum added load for one clean repetition. The 2RM on the form is the more practical option because the athlete never attempts a true single-rep maximum. Track one or the other, not both.</li>
         <li><figure class="li-fig"><a href="../Assets/Images/module-02/ring-row-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/ring-row-test.jpg" width="1000" height="500" loading="lazy" alt="Ring row: start position with straight arms and body straight, and top position with the rings at the chest"></a><figcaption>Ring row: start and top positions</figcaption></figure><strong>Ring rows (horizontal pulling, max reps):</strong> pull-ups test vertical pulling, while rows test horizontal pulling, which works the upper back and the muscles that draw the shoulder blades back. Ring rows are a good alternative to Max Bar Pull-Ups for athletes who can't yet do several strict pull-ups, and alongside the pull-up result they show whether upper-back strength is keeping up with vertical pulling. Set the rings at about waist height, with the heels on the floor, the body straight from heels to shoulders and the arms straight at the start. Pull until the rings reach the side of the chest, then lower under control, with no sagging hips or kipping. Record the maximum number of reps. A steeper body angle makes each rep harder, so note the ring height and foot position in the alterations box and keep them the same at every re-test.</li>
         <li><figure class="li-fig"><a href="../Assets/Images/module-02/single-arm-row-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/single-arm-row-test.jpg" width="1000" height="668" loading="lazy" alt="Bent-over single-arm dumbbell row with one hand and knee supported on a bench"></a><figcaption>Bent-over single-arm row</figcaption></figure><strong>Bent-over single-arm row (horizontal pulling, 2RM):</strong> this is the horizontal alternative to the 2RM Weighted Pull-Up. It measures absolute horizontal pulling strength, and because each arm is tested on its own it also shows left-right differences. With one hand and the same-side knee supported on a bench and the back flat and roughly parallel to the floor, row a dumbbell from a straight arm until it reaches the side of the lower ribs, without twisting the torso. Find the heaviest load the athlete can lift for 2 clean reps on each arm, resting 3 minutes between attempts as for the 2RM pull-up. Record the kg for left and right. This test needs good form as athletes can overload the back.  Only progress to this test with experienced athletes who exhibit good form.</li>
@@ -358,7 +371,7 @@
       <p>There are no grade benchmarks for these holds in this module. Track them over time and read them alongside what you see on the wall: an athlete whose feet cut on steep ground and who has a short L-sit time has a clear target.</p>
 
       <h3 class="subsection-title" id="s2-4">2.4 Fingers</h3>
-      <p>Finger strength is the physical quality most strongly linked to climbing performance at every level above beginner, so it should always be assessed.</p>
+      <p>Step 5 tests the fingers. Finger strength is the physical quality most strongly linked to climbing performance at every level above beginner, so it should always be assessed.</p>
       <div class="callout callout-terracotta">
         <p class="callout-label">Under-18s</p>
         <p>For athletes under 18, the form will replace the loaded finger tests with bodyweight versions: a Bodyweight Hang and Bodyweight Repeaters on 20mm edges, described at the end of this subsection. This avoids maximal added loads on fingers that are still growing, where growth-plate (epiphyseal) injuries are a recognised risk in adolescent climbers.</p>
@@ -383,7 +396,7 @@
       <p><strong>How to run it:</strong> use 80% of the total load from the Two-Arm Weighted Hang (body weight plus added weight). Hang for 7 seconds and rest for 3 seconds, repeated until failure. Record the total time to failure, including the rest periods.</p>
       <p class="alt-label">Alternatives and additions</p>
       <ul>
-        <li><strong>60% repeater set:</strong> a less demanding version uses 60% of the maximum hang load, 7 seconds on and 3 seconds off for 6 repetitions (one set). Record the total time before failure or clear form breakdown. It gives different numbers from the 80% to-failure test, so choose one protocol per athlete and use it at every re-test.</li>
+        <li><strong>60% repeaters:</strong> a lower-intensity version at 60% of the total load from the Two-Arm Weighted Hang, 7 seconds on and 3 seconds off. The two loads measure different things. At 80%, fatigue builds quickly and the test shows how long the forearms can keep working as it does (what <a href="https://latticetraining.com/app/uploads/2018/06/1528799872597_180503_Lattice-Testing-Training-Rung-Instructions.pdf" target="_blank" rel="noopener">Lattice</a> calls anaerobic capacity). At 60%, the forearms partly recover in each 3-second rest, so the test shows how well the aerobic system keeps them going (what Lattice calls aerobic power). A single set of 6 hangs lasts only 60 seconds, which most athletes will simply finish, so as a test keep going until failure or clear form breakdown and record the total time. It gives different numbers from the 80% test, so choose one protocol per athlete and use it at every re-test.</li>
         <li><strong>Testing repeaters on different holds or edges: </strong>Repeaters can be done on any edge you’d like to test. Doing repeaters on slopers or pinch type holds may help give specific data for a specific route or weakness.</li>
         <li><strong>Force-time curve:</strong> with a Tindeq or similar force gauge, you can record the force across the whole set rather than only the time.</li>
       </ul>
@@ -421,13 +434,13 @@
       <p>From a 2-pad slot on a Beastmaker, in the most comfortable position and with the shoulders engaged, the athlete hangs on each arm for time. Record left and right. If the athlete can't hold the slot for at least 5 seconds, they hang from a pull-up bar instead, and you note this in the alterations box. Because each arm is tested on its own, this gives you a left-right comparison: a difference of more than 10% should be addressed in the programme.</p>
       <h4 class="test-title">Campus Reach Distance</h4>
       <figure class="side-fig"><a href="../Assets/Images/module-02/campus-reach-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/campus-reach-test.jpg" width="1000" height="1000" loading="lazy" alt="Campus reach distance: reaching up from a matched jug with the leading arm"></a><figcaption>Campus reach distance</figcaption></figure>
-      <p>This is a climbing-specific test of upper-body power. From a matched jug on a slightly overhanging wall, the athlete campuses with the leading arm as high as possible, just to touch. Measure from the jug to the fingertips, left and right, in cm. Because it is a campus movement, only use it with athletes whose fingers and shoulders are ready for campus loading.</p>
+      <p>This is a climbing-specific test of upper-body power. From a matched jug on a slightly overhanging wall, the athlete campuses with the leading arm as high as possible, just to touch. Measure from the jug to the fingertips, left and right, in cm. Because it is a campus movement, only use it with athletes who are ready for campus loading. Check them against the campus board prerequisites in the Fundamentals course (Module 7, Section 5: Campus Board &amp; Coordination Training): at least 2 years of consistent climbing, 10 strict pull-ups and no active finger or shoulder injury. For youth athletes, also use the readiness flow chart, tests and progression in that section.</p>
 
       <h3 class="subsection-title" id="s2-6">2.6 Movement Quality</h3>
       <p>Step 7 uses two functional tests as a quick screen of the mobility and control a climber needs on the wall.</p>
       <p>Keep the difference between flexibility and mobility in mind when you read these results. Flexibility is how far a joint can be stretched into a position, as in a sit-and-reach test. Mobility is the ability to move yourself into a position and control it there, which is what climbing asks for. A good sit-and-reach score tells you very little about whether an athlete can get into a high step or a frog position on the wall. So alongside the tests, watch the athlete climb and note any positions they can't get into, then choose mobility work that matches, such as high step-ups for high steps or frog-position work for the hips.</p>
       <h4 class="test-title">Cossack Squat (left and right)</h4>
-      <p>The bending knee flexes while the other leg stays straight with that foot flat on the ground. It reflects the hip, adductor and ankle range needed for wide stems and deep sideways moves. Score the depth from 1 to 4:</p>
+      <p>The athlete squats sideways onto one leg, keeping that foot flat on the ground, while the other leg stays straight with the heel down and the toes pointing up. It reflects the hip, adductor and ankle range needed for wide stems and deep sideways moves. Score the depth from 1 to 4:</p>
       <ul>
         <li>1 = knee flexion less than 90°</li>
         <li>2 = more than 90°, but the thigh not past parallel</li>
@@ -437,7 +450,7 @@
       <figure class="wide-fig"><a href="../Assets/Images/module-02/cossack-squat-criteria.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/cossack-squat-criteria.jpg" width="1000" height="500" loading="lazy" alt="Cossack squat scoring from 1 to 4: 1 knee flexion less than 90 degrees; 2 over 90 degrees but thigh not past parallel; 3 over 90 degrees with thigh past parallel; 4 full flexion, able to rest at the bottom"></a><figcaption>Cossack squat scores, 1 to 4</figcaption></figure>
       <h4 class="test-title">Box Step-Up Against the Wall (left and right)</h4>
       <figure class="side-fig side-lg"><a href="../Assets/Images/module-02/boxstep-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/boxstep-test.jpg" width="1000" height="667" loading="lazy" alt="Box step-up facing the wall with both toes touching it"></a><figcaption>Box step-up facing the wall</figcaption></figure>
-      <p>The athlete stands facing the wall with both toes touching it (the foot on the ground and the foot on the box) and steps up with control to standing, leading with one leg. Test 20, 24 and 30 inch boxes, with a maximum of 3 attempts. Because the athlete has to stay close to the wall, the test mimics a high step or rock-over and tests hip flexion range and single-leg strength together.</p>
+      <p>The athlete stands facing the wall with both toes touching it (the foot on the ground and the foot on the box) and steps up with control to standing, leading with one leg. Test the standard box heights of 51, 61 and 76 cm (20, 24 and 30 inches), with a maximum of 3 attempts at each. Record the highest box the athlete completes with each leg. Because the athlete has to stay close to the wall, the test mimics a high step or rock-over and tests hip flexion range and single-leg strength together.</p>
       <p class="alt-label">Alternatives and additions</p>
       <p>If a movement score is low, measure the relevant joint ranges to find out why. These are not on the assessment form:</p>
       <div class="lesson-table-wrap">
@@ -453,7 +466,7 @@
 
       <h3 class="subsection-title" id="s2-7">2.7 Climbing-Specific Endurance</h3>
       <p>The form measures forearm endurance off the wall, through the finger repeaters and Critical Force (2.4). Two on-the-wall tests complete the picture. Record them separately, alongside the form results.</p>
-      <h4 class="test-title">ARC Test (Aerobic Restoration and Capillarisation)</h4>
+      <h4 class="test-title">ARC Test (Aerobic Restoration and Capillarity)</h4>
       <figure class="side-fig"><a href="../Assets/Images/module-02/arc-test.jpg" target="_blank" rel="noopener"><img src="../Assets/Images/module-02/arc-test.jpg" width="800" height="1000" loading="lazy" alt="Climber traversing a bouldering wall at an easy, steady pace for an ARC session"></a><figcaption>ARC: easy, continuous climbing</figcaption></figure>
       <p>The athlete climbs continuously at an easy grade (40 to 50% effort, conversational pace) for 20 to 30 minutes without stopping. Record whether they can keep this up and the grade used. A well-trained aerobic base allows this comfortably on a grade 2 to 3 numbers below the athlete's maximum.</p>
       <h4 class="test-title">Boulder Problem Repeats</h4>
@@ -469,19 +482,20 @@
       <h2 class="section-title" id="s3">Section 3: Interpreting Results</h2>
 
       <h3 class="subsection-title" id="s3-1">3.1 Relative Strength Benchmarks by Grade</h3>
-      <p>The following benchmarks are derived from published climbing performance research and represent approximate ranges. Use these as directional guides, not rigid targets — individual profiles vary considerably.</p>
+      <p>The following benchmarks are approximate ranges drawn from climbing performance research and coaching practice, rather than from a single study. Use these as directional guides, not rigid targets — individual profiles vary considerably.</p>
       <div class="lesson-table-wrap">
         <table class="lesson-table">
-          <tr><th>Climbing Grade (Lead)</th><th>Max Hang (% BW, half-crimp, 20mm)</th><th>Pull-up Max (reps, controlled)</th><th>Primary Limiter at this Level</th></tr>
+          <tr><th>Climbing Grade (Lead)</th><th>Max Hang (% BW, half-crimp, 20mm)</th><th>Pull-up Max (strict reps, no set tempo)</th><th>Primary Limiter at this Level</th></tr>
           <tr><td>6a–6b</td><td>80–100%</td><td>8–12</td><td>Technique, movement efficiency</td></tr>
           <tr><td>6c–7a</td><td>100–120%</td><td>12–18</td><td>Finger strength increasingly limiting</td></tr>
           <tr><td>7b–7c</td><td>120–145%</td><td>18–25</td><td>Finger strength, force-endurance</td></tr>
           <tr><td>8a–8b</td><td>145–165%</td><td>25–30+</td><td>Force-endurance, sport-specific endurance</td></tr>
-          <tr><td>8c+</td><td>165%+</td><td>30+ (often weighted)</td><td>Multi-factorial — no single clear limiter</td></tr>
+          <tr><td>8c+</td><td>165%+</td><td>30+</td><td>Multi-factorial — no single clear limiter</td></tr>
         </table>
       </div>
+      <p>The pull-up column counts strict bodyweight reps, done as on the form. At the top grades many climbers track weighted pull-ups instead; see the weighted pull-up standards in 3.2.</p>
       <p>Finger strength tracks climbing grade closely, but only up to a point. Once a climber can hang roughly 150 to 170% of body weight on the two-arm test, extra finger strength explains less and less of the difference in performance. Past that point, fingers are usually no longer the main limiter, and the report should look elsewhere: technique, power, endurance, tactics or the head game.</p>
-      <p>Shoulder rotation strength works in a similar way. Climbers are almost always stronger at turning the arm inwards than outwards, so don't expect the ER:IR result from 2.2 to reach 1:1. What matters more is that the outward rotators can produce force quickly and keep working when tired, especially with the arm overhead, where climbers spend much of their time. If outward rotation is clearly weaker or tires much faster with the arm overhead, add targeted shoulder work, even when the overall ratio looks acceptable.</p>
+      <p>A similar caution applies to shoulder rotation strength. Climbers are almost always stronger at turning the arm inwards than outwards, so don't expect the ER:IR result from 2.2 to reach 1:1. What matters more is that the outward rotators can produce force quickly and keep working when tired, especially with the arm overhead, where climbers spend much of their time. If outward rotation is clearly weaker or tires much faster with the arm overhead, add targeted shoulder work, even when the overall ratio looks acceptable.</p>
       <p>Some simple tests that are not on the form also have published values from research on climbers. They need little equipment, so they are useful if you don't have a force gauge. The studies used slightly different protocols from the form, so use these values as a rough guide and focus on each athlete's change over time.</p>
       <div class="lesson-table-wrap">
         <table class="lesson-table">
@@ -496,6 +510,7 @@
       <p>Alongside these grade benchmarks, each athlete's results from the <a href="https://corelearning.co.za/resources/advanced-climbing-assessment.html" target="_blank" rel="noopener">Advanced Climbing Assessment</a> will be shown against the average results of other athletes of the same age group and gender. This lets you see at a glance where an athlete sits compared with their peers. For now, use these averages with caution. They are built from the assessments completed so far, and while the numbers are small a few very strong or very new climbers can pull an average up or down. The comparisons will only become truly meaningful once many more assessments have been completed, so treat them as a rough guide and give more weight to the athlete's own results over time (3.3).</p>
       <h3 class="subsection-title" id="s3-2">3.2 Identifying Limiters vs. Compensations</h3>
       <p>When reading a full assessment profile, look for the gap — the quality that is significantly below what you would expect for the athlete's current climbing level. That gap is your primary coaching target.</p>
+      <p>A compensation is the other side of the same coin: a strength the athlete leans on to get around a limiter. A strong climber who pulls through moves with their arms to make up for poor footwork is compensating. Compensations matter because they can hide a limiter. The athlete still gets up the climb, so the gap only shows when the compensation runs out, for example on a route too long to keep pulling hard on every move. When you read a profile, ask two questions: what is holding this athlete back, and what are they using to cover for it?</p>
       <p>Common limiter patterns in intermediate climbers:</p>
       <ul>
         <li><strong>High technique, low finger strength</strong> — climber exceeds grade expectations on technique-dependent routes, fails on steep power problems. Training target: systematic fingerboard work.</li>
@@ -719,10 +734,31 @@
           <tr><td>Force-Endurance</td><td>The ability to sustain repeated sub-maximal force output over time — the forearm-specific endurance quality most limiting on longer routes</td></tr>
           <tr><td>Half-Crimp</td><td>Finger position with interphalangeal joints at approximately 90°; the standard position for maximum hang testing</td></tr>
           <tr><td>Antagonist Strength</td><td>Strength of the muscles that oppose the primary climbing muscles — pushing vs. pulling, extending vs. flexing</td></tr>
-          <tr><td>ARC Training</td><td>Aerobic Restoration and Capillarisation — continuous low-intensity climbing to develop aerobic endurance base</td></tr>
+          <tr><td>ARC Training</td><td>Aerobic Restoration and Capillarity — continuous low-intensity climbing to develop aerobic endurance base</td></tr>
           <tr><td>Tindeq Progressor</td><td>Isometric force gauge used to measure finger strength with high precision; allows force-time curve capture</td></tr>
+          <tr><td>Open Crimp</td><td>Finger position with the finger joints only slightly bent and the fingers draped over the hold; easier on the finger pulleys than a half or full crimp</td></tr>
+          <tr><td>Repeaters</td><td>Repeated timed hangs with short rests, usually 7 seconds on and 3 seconds off, used to test and train finger endurance</td></tr>
+          <tr><td>1RM / 2RM</td><td>One-repetition maximum / two-repetition maximum: the heaviest load an athlete can lift for one or two clean reps</td></tr>
+          <tr><td>Peak Force (MVC)</td><td>The highest force produced in a maximal voluntary contraction, measured with a force sensor such as a Tindeq</td></tr>
+          <tr><td>Rate of Force Development (RFD)</td><td>How quickly force rises at the start of a pull; important for catching holds and dynamic moves</td></tr>
+          <tr><td>Critical Force (CF)</td><td>The highest force that can be sustained over repeated on-off contractions without progressive fatigue; a marker of forearm endurance</td></tr>
+          <tr><td>ER:IR Ratio</td><td>Shoulder external rotation strength divided by internal rotation strength; a check on rotator cuff balance</td></tr>
+          <tr><td>Compensation</td><td>A strength the athlete leans on to get around a limiter, such as pulling hard with the arms to make up for poor footwork. It can hide the limiter in test results</td></tr>
+          <tr><td>Measurement Error</td><td>The normal variation in a result from one test day to the next that has nothing to do with training. Changes smaller than this are noise, not progress</td></tr>
+          <tr><td>RED-S</td><td>Relative Energy Deficiency in Sport: health and performance problems caused by eating too little for the demands of training and daily life</td></tr>
         </table>
       </div>
+      <h3 id="key-reading">Key Reading</h3>
+      <p class="key-reading-intro">The main sources behind this module, if you want to go deeper.</p>
+      <ul class="key-reading">
+        <li>Anderson, M., &amp; Anderson, M. (2014). <em>The Rock Climber's Training Manual: A Guide to Continuous Improvement</em>. Fixed Pin Publishing.</li>
+        <li>Baláš, J., Mrskoč, J., Panáčková, M., &amp; Draper, N. (2014). Sport-specific finger flexor strength assessment using electronic scales in sport climbers. <em>Sports Technology, 7</em>(3–4), 151–158.</li>
+        <li>Draga, P., Ozimek, M., Krawczyk, M., Rokowski, R., Nowakowska, M., Ochwat, P., Jurczak, A., &amp; Stanula, A. (2020). Importance and diagnosis of flexibility preparation of male sport climbers. <em>International Journal of Environmental Research and Public Health, 17</em>(7), 2512.</li>
+        <li>Draper, N., Brent, S., Hodgson, C., &amp; Blackwell, G. (2009). Flexibility assessment and the role of flexibility as a determinant of performance in rock climbing. <em>International Journal of Performance Analysis in Sport, 9</em>(1), 67–89.</li>
+        <li>Lattice Training (2018). <em>Testing and Training Rung: Instructions</em> (max hang test, anaerobic capacity and aerobic power repeaters). latticetraining.com.</li>
+        <li>Mermier, C. M., Janot, J. M., Parker, D. L., &amp; Swan, J. G. (2000). Physiological and anthropometric determinants of sport climbing performance. <em>British Journal of Sports Medicine, 34</em>(5), 359–365.</li>
+        <li>Stien, N., Vereide, V. A., Saeterbakken, A. H., Hermans, E., Shaw, M. P., &amp; Andersen, V. (2021). Upper body rate of force development and maximal strength discriminates performance levels in sport climbing. <em>PLoS ONE, 16</em>(3), e0249353.</li>
+      </ul>
     </div>
 
     <div class="quiz-footer">
